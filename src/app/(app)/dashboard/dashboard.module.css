@@ -1,20 +1,32 @@
 .dashboard {
   display: grid;
-  gap: clamp(1.4rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 2.4vw, 2rem);
 }
 
-.pageHeader {
+.pageHeader,
+.dayBar,
+.focusHeading,
+.weekHeading,
+.panelHeading,
+.identityTop,
+.identityFooter,
+.reflectionLink {
   display: flex;
-  align-items: end;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
+.pageHeader {
+  align-items: end;
+}
+
 .dateLabel,
-.eyebrow {
-  margin: 0 0 0.55rem;
+.eyebrow,
+.dayLabel {
+  margin: 0 0 0.4rem;
   color: var(--color-burgundy-soft);
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
@@ -22,52 +34,417 @@
   margin: 0;
   color: var(--color-ink);
   font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;
   letter-spacing: -0.045em;
   line-height: 1.08;
 }
 
-.profileLink {
+.profileLink,
+.textLink {
   display: inline-flex;
-  min-height: 2.75rem;
-  flex: 0 0 auto;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.4rem;
+  color: var(--color-burgundy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-underline-offset: 0.16em;
+}
+
+.profileLink {
+  min-height: 2.65rem;
+  flex: 0 0 auto;
+  padding: 0.5rem 0.75rem;
   border: 1px solid #d7c9b9;
   border-radius: var(--radius-sm);
-  color: var(--color-burgundy);
   background: var(--color-paper);
-  font-size: 0.84rem;
+}
+
+.profileLink:hover,
+.textLink:hover {
+  color: var(--color-burgundy-soft);
+  text-decoration: underline;
+}
+
+.dayBar {
+  align-items: end;
+  padding: 0.85rem 0 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.dayLabel {
+  margin-bottom: 0.2rem;
+}
+
+.dayBar h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+
+.dateControls {
+  display: flex;
+  align-items: end;
+  gap: 1rem;
+}
+
+.dayLinks {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dayLink,
+.todayLink {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  font-size: 0.76rem;
+}
+
+.dayLink:hover,
+.todayLink:hover {
+  background: rgb(74 12 23 / 7%);
+}
+
+.todayLink {
+  font-weight: 650;
+}
+
+.dateForm {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.dateForm > label {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+}
+
+.dateInputGroup {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dateInputGroup input,
+.dateInputGroup button {
+  min-height: 2.25rem;
+  border: 1px solid #d8cbbd;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: 0.75rem;
+}
+
+.dateInputGroup input {
+  min-width: 8.8rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--color-text);
+}
+
+.dateInputGroup button {
+  padding: 0.35rem 0.65rem;
+  color: var(--color-burgundy);
+  cursor: pointer;
   font-weight: 600;
 }
 
-.profileLink:hover {
-  border-color: var(--color-burgundy-soft);
+.overviewGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
 }
 
-.yearPanel {
+.focusPanel {
   display: grid;
-  gap: 1.35rem;
-  padding: clamp(1.4rem, 3vw, 2.5rem);
+  align-content: start;
+  gap: 1.2rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
   border: 1px solid #dacbb7;
-  border-left: 4px solid var(--color-gold);
+  border-top: 3px solid var(--color-burgundy);
   border-radius: var(--radius-md);
   background: var(--color-paper);
   box-shadow: var(--shadow-panel);
 }
 
-.yearHeading {
+.focusHeading {
+  align-items: start;
+}
+
+.focusHeading h2,
+.weekHeading h2,
+.panelHeading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.intention {
+  max-width: 43rem;
+  margin: 0;
+  color: #514747;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.85rem);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.emptyFocus,
+.emptyPriority {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.priorityList {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-line);
+  list-style: none;
+}
+
+.priorityList li {
+  display: grid;
+  grid-template-columns: 1.8rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.priorityList li:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.priorityList li > span {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  place-items: center;
+  border: 1px solid #d9c8ac;
+  border-radius: 50%;
+  color: var(--color-burgundy);
+  font-family: var(--font-serif);
+  font-size: 0.88rem;
+}
+
+.priorityList p {
+  margin: 0.12rem 0 0;
+  color: var(--color-text);
+  font-size: 0.86rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.progressPanel {
+  display: grid;
+  align-content: center;
+  gap: 1.15rem;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.6vw, 2rem);
+  border: 1px solid #611b28;
+  border-radius: var(--radius-md);
+  color: var(--color-paper);
+  background: var(--color-burgundy);
+  box-shadow: var(--shadow-panel);
+}
+
+.progressHeading {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.progressEyebrow {
+  margin: 0;
+  color: #dec99e;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.progressHeading h2 {
+  margin: 0;
+  color: var(--color-paper);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.5vw, 1.8rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.ringGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.5rem, 1.5vw, 1.25rem);
+}
+
+.weekPanel {
+  padding: clamp(1.15rem, 2.3vw, 1.6rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.weekHeading,
+.panelHeading {
+  align-items: end;
+}
+
+.weekHeading h2,
+.panelHeading h2 {
+  font-size: clamp(1.3rem, 2.5vw, 1.7rem);
+}
+
+.weekChart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(0.35rem, 1.5vw, 1rem);
+  min-height: 9.5rem;
+  margin-top: 1.25rem;
+  padding: 0.25rem 0.2rem 0;
+}
+
+.chartDay {
+  display: grid;
+  grid-template-rows: 1rem minmax(4rem, 1fr) 1rem;
+  justify-items: center;
+  gap: 0.35rem;
+  min-width: 0;
+  color: var(--color-muted);
+}
+
+.chartDay:hover .weekday {
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.chartCount {
+  color: var(--color-text);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.barTrack {
   display: flex;
-  align-items: center;
+  width: min(100%, 2.4rem);
+  align-items: end;
+  overflow: hidden;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--color-ivory);
+}
+
+.bar {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--color-burgundy);
+}
+
+.weekday {
+  font-size: 0.69rem;
+}
+
+.weekEmpty,
+.emptySchedule {
+  margin: 1rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
+
+.weekFootnote {
+  margin: 0.8rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.lowerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: start;
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+}
+
+.schedulePanel,
+.identityPanel {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.3vw, 1.6rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.scheduleList {
+  display: grid;
   gap: 0.9rem;
+  margin: 1.15rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.scheduleList li {
+  display: grid;
+  grid-template-columns: 3.3rem 1px minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+}
+
+.scheduleList > li > time {
+  color: var(--color-burgundy);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+}
+
+.scheduleRule {
+  min-height: 2.5rem;
+  background: #d8c8af;
+}
+
+.scheduleList h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 650;
+}
+
+.scheduleList p {
+  margin: 0.2rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.identityPanel {
+  display: grid;
+  gap: 0.75rem;
+  border-left: 3px solid var(--color-gold);
+}
+
+.identityTop {
+  justify-content: start;
 }
 
 .yearMark {
   display: grid;
-  width: 2.8rem;
-  height: 2.8rem;
+  width: 2.55rem;
+  height: 2.55rem;
   flex: 0 0 auto;
   place-items: center;
   border: 1px solid #e5d8c6;
@@ -76,70 +453,174 @@
   background: var(--color-ivory);
 }
 
-.yearHeading .eyebrow {
-  margin-bottom: 0.35rem;
+.identityTop .eyebrow {
+  margin-bottom: 0.1rem;
 }
 
-.yearTheme {
-  margin: 0;
-  color: var(--color-text);
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-
-.wordLabel {
-  margin: 0.75rem 0 0.1rem;
-  color: var(--color-muted);
-  font-size: 0.78rem;
-}
-
-.yearHeading h2 {
+.identityTop h2 {
   margin: 0;
   color: var(--color-burgundy);
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 400;
-  letter-spacing: -0.04em;
-}
-
-.declaration {
-  max-width: 62rem;
-  margin: 0;
-  color: #514747;
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2vw, 1.45rem);
-  line-height: 1.65;
-}
-
-.foundationNote {
-  max-width: 48rem;
-  padding-top: 0.6rem;
-}
-
-.foundationNote h2 {
-  margin: 0;
-  color: var(--color-ink);
   font-family: var(--font-serif);
   font-size: clamp(1.5rem, 3vw, 2rem);
   font-weight: 400;
   letter-spacing: -0.035em;
 }
 
-.foundationNote > p:last-child {
-  max-width: 42rem;
-  margin: 0.7rem 0 0;
-  color: var(--color-muted);
-  font-size: 0.92rem;
-  line-height: 1.75;
+.yearTheme {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.84rem;
+  font-weight: 600;
 }
 
-@media (max-width: 540px) {
+.declaration {
+  margin: 0;
+  color: #514747;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.identityFooter {
+  align-items: start;
+  flex-wrap: wrap;
+  margin-top: 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.identityFooter > span {
+  color: var(--color-muted);
+  font-size: 0.73rem;
+}
+
+.reflectionLink {
+  min-height: 4.5rem;
+  padding: 0.85rem 1rem;
+  border-top: 1px solid #d9c8ac;
+  border-bottom: 1px solid #d9c8ac;
+  color: var(--color-burgundy);
+}
+
+.reflectionLink:hover {
+  background: rgb(220 187 135 / 10%);
+}
+
+.reflectionLink > span:first-child {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.reflectionLink strong {
+  font-size: 0.86rem;
+}
+
+.reflectionLink small {
+  color: var(--color-muted);
+  font-size: 0.74rem;
+}
+
+.reflectionAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  font-size: 0.8rem;
+  font-weight: 650;
+}
+
+.invalidDate {
+  max-width: 35rem;
+  padding: 1rem 0;
+}
+
+.invalidDate h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+}
+
+.invalidDate > p:not(.dateLabel) {
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.invalidDate a {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 900px) {
+  .overviewGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dateControls {
+    flex-direction: column-reverse;
+    align-items: start;
+    gap: 0.25rem;
+  }
+}
+
+@media (max-width: 680px) {
+  .lowerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 520px) {
   .pageHeader {
     align-items: start;
     flex-direction: column;
   }
 
-  .yearPanel {
-    gap: 1rem;
+  .dayBar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .dateControls {
+    width: 100%;
+    flex-direction: row;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .dateInputGroup input {
+    min-width: 0;
+    width: 8.2rem;
+  }
+
+  .focusHeading,
+  .weekHeading,
+  .panelHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .ringGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ringGrid > :last-child {
+    width: calc(50% - 0.25rem);
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
+  .weekChart {
+    gap: 0.25rem;
+  }
+
+  .reflectionLink {
+    align-items: start;
+  }
+
+  .reflectionAction {
+    margin-top: 0.15rem;
   }
 }

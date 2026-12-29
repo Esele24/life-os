@@ -1,0 +1,100 @@
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.65rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-line);
+  counter-increment: routine-step;
+}
+
+.item::before {
+  display: grid;
+  width: 1.45rem;
+  height: 1.45rem;
+  place-items: center;
+  margin-top: 0.05rem;
+  border: 1px solid #d9c8ac;
+  border-radius: 50%;
+  color: var(--color-burgundy);
+  content: counter(routine-step);
+  font-family: var(--font-serif);
+  font-size: 0.8rem;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.form {
+  display: flex;
+  align-items: start;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.checkButton {
+  display: grid;
+  width: 1.55rem;
+  height: 1.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  padding: 0;
+  border: 1px solid #cbbdac;
+  border-radius: 50%;
+  color: var(--color-ivory);
+  background: var(--color-paper);
+  cursor: pointer;
+}
+
+.checkButton:hover:not(:disabled) {
+  border-color: var(--color-burgundy-soft);
+}
+
+.checkButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.checkMark {
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.checked {
+  border-color: var(--color-burgundy);
+  background: var(--color-burgundy);
+}
+
+.title,
+.completedTitle {
+  min-width: 0;
+  padding-top: 0.08rem;
+  color: var(--color-text);
+  font-size: 0.83rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.completedTitle {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-color: #b7a99a;
+}
+
+.error,
+.success {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.73rem;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}

@@ -1,0 +1,114 @@
+"use client";
+
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
+import {
+  deleteGoalMilestone,
+  setGoalMilestoneCompleted,
+} from "@/app/actions/goals";
+import styles from "./goal-item.module.css";
+
+function MilestoneButton({ children, className, pendingText = "Saving…" }) {
+  const { pending } = useFormStatus();
+
+  return (
+    <button className={className} type="submit" disabled={pending}>
+      {pending ? pendingText : children}
+    </button>
+  );
+}
+
+function formatGoalDate(value) {
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${value}T12:00:00.000Z`));
+}
+
+export default function GoalMilestone({ goalId, milestone, isActive }) {
+  const [state, formAction] = useActionState(setGoalMilestoneCompleted, {});
+  const [deleteState, deleteAction] = useActionState(deleteGoalMilestone, {});
+  const isComplete = Boolean(milestone.completed_at);
+
+  function confirmDelete(event) {
+    if (!window.confirm(`Delete milestone "${milestone.title}"?`)) {
+      event.preventDefault();
+    }
+  }
+
+  return (
+    <li className={`${styles.milestone} ${isComplete ? styles.complete : ""}`}>
+      <div className={styles.milestoneCopy}>
+        <span className={styles.milestoneMark} aria-hidden="true">
+          {isComplete ? "✓" : "○"}
+        </span>
+        <div>
+          <h4>{milestone.title}</h4>
+          {milestone.target_date ? (
+            <p>Target: {formatGoalDate(milestone.target_date)}</p>
+          ) : null}
+        </div>
+      </div>
+      {isActive ? (
+        <div className={styles.milestoneActions}>
+          <form action={formAction}>
+            <input type="hidden" name="goalId" value={goalId} />
+            <input type="hidden" name="milestoneId" value={milestone.id} />
+            <input
+              type="hidden"
+              name="expectedUpdatedAt"
+              value={milestone.updated_at}
+            />
+            <input
+              type="hidden"
+              name="completed"
+              value={isComplete ? "false" : "true"}
+            />
+            <MilestoneButton className={styles.milestoneButton}>
+              {isComplete ? "Reopen" : "Complete"}
+            </MilestoneButton>
+          </form>
+          <form action={deleteAction} onSubmit={confirmDelete}>
+            <input type="hidden" name="goalId" value={goalId} />
+            <input type="hidden" name="milestoneId" value={milestone.id} />
+            <input
+              type="hidden"
+              name="expectedUpdatedAt"
+              value={milestone.updated_at}
+            />
+            <MilestoneButton
+              className={styles.deleteMilestoneButton}
+              pendingText="Deleting…"
+            >
+              Delete
+            </MilestoneButton>
+          </form>
+        </div>
+      ) : (
+        <span className={styles.milestoneStatus}>
+          {isComplete ? "Complete" : "Not complete"}
+        </span>
+      )}
+      {state?.message ? (
+        <p className={styles.actionError} role="alert">
+          {state.message}
+        </p>
+      ) : state?.success ? (
+        <p className={styles.actionSuccess} role="status">
+          {state.success}
+        </p>
+      ) : null}
+      {deleteState?.message ? (
+        <p className={styles.actionError} role="alert">
+          {deleteState.message}
+        </p>
+      ) : deleteState?.success ? (
+        <p className={styles.actionSuccess} role="status">
+          {deleteState.success}
+        </p>
+      ) : null}
+    </li>
+  );
+}

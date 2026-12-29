@@ -2,12 +2,23 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { House, UserRound } from "lucide-react";
+import {
+  CalendarDays,
+  House,
+  ListOrdered,
+  Repeat2,
+  Target,
+  UserRound,
+} from "lucide-react";
 import SignOutButton from "./SignOutButton";
 import styles from "./app-shell.module.css";
 
 const navigation = [
   { href: "/dashboard", label: "Overview", Icon: House },
+  { href: "/daily", label: "Daily plan", Icon: CalendarDays },
+  { href: "/habits", label: "Habits", Icon: Repeat2 },
+  { href: "/routines", label: "Routines", Icon: ListOrdered },
+  { href: "/goals", label: "Goals", Icon: Target },
   { href: "/profile", label: "My profile", Icon: UserRound },
 ];
 

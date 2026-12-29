@@ -1,0 +1,283 @@
+.page {
+  display: grid;
+  gap: clamp(1.7rem, 3vw, 2.6rem);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.heading {
+  min-width: 0;
+}
+
+.sectionLabel {
+  margin: 0 0 0.55rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.heading h1,
+.invalidDate h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.25rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+.heading > p:last-child {
+  margin: 0.6rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.92rem;
+}
+
+.dateControls {
+  display: grid;
+  gap: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.dayLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.dayLink,
+.todayLink {
+  display: inline-flex;
+  min-height: 2.35rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  font-size: 0.8rem;
+}
+
+.dayLink:hover,
+.todayLink:hover {
+  background: rgb(74 12 23 / 7%);
+}
+
+.todayLink {
+  font-weight: 650;
+}
+
+.dateForm {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.dateForm > label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.dateInputGroup {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.dateInputGroup input,
+.dateInputGroup button {
+  min-height: 2.4rem;
+  border: 1px solid #d8cbbd;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: 0.78rem;
+}
+
+.dateInputGroup input {
+  min-width: 9.5rem;
+  padding: 0.45rem 0.55rem;
+  color: var(--color-text);
+}
+
+.dateInputGroup button {
+  padding: 0.4rem 0.75rem;
+  color: var(--color-burgundy);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dateInputGroup button:hover {
+  border-color: var(--color-burgundy-soft);
+}
+
+.plannerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(19rem, 0.92fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 1.7rem);
+}
+
+.tasksPanel {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.4vw, 1.8rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.tasksHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.15rem;
+}
+
+.tasksHeading .sectionLabel {
+  margin-bottom: 0.3rem;
+}
+
+.tasksHeading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.completionCount {
+  margin: 0 0 0.2rem;
+  color: var(--color-muted);
+  font-size: 0.76rem;
+  white-space: nowrap;
+}
+
+.completionCount strong {
+  color: var(--color-burgundy);
+  font-size: 1rem;
+}
+
+.taskList {
+  display: grid;
+  gap: 0;
+  margin: 1.2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyState {
+  margin: 1.1rem 0 0;
+  padding: 1.1rem 0 0.2rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.timeBlocksPanel {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.4vw, 1.8rem);
+  border-top: 2px solid var(--color-gold);
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-paper);
+}
+
+.timeBlocksHeader {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.timeBlocksHeader .sectionLabel {
+  margin-bottom: 0.3rem;
+}
+
+.timeBlocksHeader h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.55rem, 3vw, 2rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.timeBlockList {
+  display: grid;
+  gap: 0.8rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeBlockEmpty {
+  margin: 1.1rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.reflectionPanel {
+  max-width: 64rem;
+}
+
+.invalidDate {
+  max-width: 35rem;
+  padding: 1rem 0;
+}
+
+.invalidDate > p:not(.sectionLabel) {
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.invalidDate a {
+  display: inline-flex;
+  margin-top: 0.6rem;
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 900px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .dateControls {
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .dayLinks {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 720px) {
+  .plannerGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .dateControls {
+    grid-template-columns: 1fr;
+  }
+
+  .dayLinks {
+    justify-content: space-between;
+  }
+}

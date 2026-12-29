@@ -1,0 +1,114 @@
+.item {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.item:first-child {
+  padding-top: 0;
+}
+
+.item:last-child {
+  border-bottom: 0;
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem;
+}
+
+.copy {
+  min-width: 0;
+}
+
+.copy h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.copy p {
+  margin: 0.25rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.77rem;
+  line-height: 1.45;
+}
+
+.archived .copy h3 {
+  color: var(--color-muted);
+}
+
+.checkButton,
+.undoButton,
+.archiveButton,
+.deleteButton {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #d7c9b9;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  background: var(--color-paper);
+  cursor: pointer;
+  font-size: 0.77rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.checkButton {
+  border-color: var(--color-burgundy);
+  color: var(--color-ivory);
+  background: var(--color-burgundy);
+}
+
+.checkButton:hover:not(:disabled) {
+  background: var(--color-ink);
+}
+
+.undoButton:hover:not(:disabled),
+.archiveButton:hover:not(:disabled) {
+  border-color: var(--color-burgundy-soft);
+}
+
+.deleteButton {
+  color: var(--color-danger);
+}
+
+.deleteButton:hover:not(:disabled) {
+  border-color: var(--color-danger);
+}
+
+.checkButton:disabled,
+.undoButton:disabled,
+.archiveButton:disabled,
+.deleteButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.error,
+.success {
+  margin: 0.5rem 0 0;
+  font-size: 0.76rem;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+@media (max-width: 500px) {
+  .content {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .content form {
+    align-self: stretch;
+  }
+}

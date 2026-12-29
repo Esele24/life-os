@@ -1,0 +1,6 @@
+.redirectState {
+  min-height: 40vh;
+  align-content: center;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+}
