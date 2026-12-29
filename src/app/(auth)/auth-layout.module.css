@@ -1,0 +1,137 @@
+.frame {
+  display: grid;
+  min-height: 100svh;
+  grid-template-columns: minmax(0, 0.92fr) minmax(460px, 1.08fr);
+  background: var(--color-paper);
+}
+
+.story {
+  position: relative;
+  display: flex;
+  min-height: 100%;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(2rem, 5vw, 5rem);
+  color: var(--color-ivory);
+  background: var(--color-ink);
+}
+
+.story::after {
+  position: absolute;
+  right: -9rem;
+  bottom: -13rem;
+  width: 31rem;
+  height: 31rem;
+  border: 1px solid rgb(220 187 135 / 22%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+}
+
+.brand {
+  z-index: 1;
+  width: fit-content;
+  color: var(--color-ivory);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+}
+
+.brand span {
+  color: var(--color-gold);
+  font-weight: 400;
+}
+
+.storyCopy {
+  z-index: 1;
+  max-width: 31rem;
+  padding: 4rem 0;
+}
+
+.kicker {
+  margin: 0 0 1.35rem;
+  color: var(--color-gold);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+}
+
+.storyCopy h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.2rem, 6vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.98;
+}
+
+.description {
+  max-width: 25rem;
+  margin: 2rem 0 0;
+  color: rgb(250 245 232 / 72%);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.tagline {
+  z-index: 1;
+  margin: 0;
+  color: rgb(250 245 232 / 68%);
+  font-size: 0.8rem;
+}
+
+.formRegion {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  padding: clamp(2rem, 6vw, 6rem);
+}
+
+@media (max-width: 800px) {
+  .frame {
+    min-height: 100svh;
+    grid-template-columns: 1fr;
+  }
+
+  .story {
+    min-height: 16rem;
+    padding: 1.4rem 1.5rem 1.7rem;
+  }
+
+  .story::after {
+    right: -11rem;
+    bottom: -17rem;
+  }
+
+  .storyCopy {
+    padding: 2.4rem 0 1rem;
+  }
+
+  .storyCopy h1 {
+    font-size: clamp(2.6rem, 10vw, 4rem);
+  }
+
+  .kicker {
+    margin-bottom: 0.8rem;
+  }
+
+  .description,
+  .tagline {
+    display: none;
+  }
+
+  .formRegion {
+    align-content: start;
+    padding: 2rem 1.5rem 3rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .story {
+    min-height: 14rem;
+  }
+
+  .storyCopy {
+    padding-top: 1.8rem;
+  }
+}

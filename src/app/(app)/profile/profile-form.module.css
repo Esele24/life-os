@@ -1,0 +1,108 @@
+.form {
+  display: grid;
+  gap: 1.35rem;
+  padding: clamp(1.2rem, 3vw, 2rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.field {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.field label {
+  color: var(--color-text);
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.72rem 0.85rem;
+  border: 1px solid #d9cfc5;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: #fff;
+  line-height: 1.55;
+}
+
+.field textarea {
+  min-height: 9.5rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--color-burgundy-soft);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(122 28 44 / 14%);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.hint {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.fieldError {
+  margin: 0;
+  color: var(--color-danger);
+  font-size: 0.8rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.2rem;
+}
+
+.save {
+  min-height: 2.9rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  color: var(--color-ivory);
+  background: var(--color-burgundy);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.save:hover:not(:disabled) {
+  background: var(--color-ink);
+}
+
+.save:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.error,
+.success {
+  margin: 0;
+  padding: 0.8rem 0.95rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.error {
+  border: 1px solid #e8c5c8;
+  color: #76232d;
+  background: #fff3f3;
+}
+
+.success {
+  border: 1px solid #bdd8c7;
+  color: #1f5137;
+  background: #f0faf3;
+}
