@@ -1,3 +1,4 @@
+# life-os
 # LIFE OS
 
 LIFE OS is a personal development and life management workspace built with the Next.js App Router, JavaScript, CSS Modules, and Supabase.
