@@ -8,6 +8,12 @@
   box-shadow: var(--shadow-panel);
 }
 
+.saveStatus {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.8rem;
+}
+
 .field {
   display: grid;
   gap: 0.5rem;

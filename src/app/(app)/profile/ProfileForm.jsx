@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { useFormStatus } from "react-dom";
 import { saveProfile } from "@/app/actions/auth";
 import styles from "./profile-form.module.css";
@@ -15,12 +15,61 @@ function SaveButton() {
   );
 }
 
+function SaveStatus({ localStatus, state }) {
+  const { pending } = useFormStatus();
+  const statusText = pending
+    ? "Saving…"
+    : localStatus || (state?.message ? "Not saved" : "Saved");
+
+  return (
+    <p className={styles.saveStatus} role="status" aria-live="polite">
+      {statusText}
+    </p>
+  );
+}
+
 export default function ProfileForm({ profile }) {
   const [state, formAction] = useActionState(saveProfile, {});
   const errors = state?.fieldErrors ?? {};
+  const formRef = useRef(null);
+  const [changeCount, setChangeCount] = useState(0);
+  const [localStatus, setLocalStatus] = useState("");
+
+  useEffect(() => {
+    if (changeCount === 0) {
+      return undefined;
+    }
+
+    const timeoutId = window.setTimeout(() => {
+      if (!formRef.current) {
+        return;
+      }
+
+      if (!formRef.current.checkValidity()) {
+        setLocalStatus("Complete the required fields to save.");
+        return;
+      }
+
+      formRef.current.requestSubmit();
+    }, 650);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [changeCount]);
+
+  function handleChange() {
+    setLocalStatus("Unsaved changes");
+    setChangeCount((count) => count + 1);
+  }
 
   return (
-    <form className={styles.form} action={formAction}>
+    <form
+      ref={formRef}
+      className={styles.form}
+      action={formAction}
+      onChange={handleChange}
+      onSubmit={() => setLocalStatus("")}
+    >
+      <SaveStatus localStatus={localStatus} state={state} />
       <div className={styles.field}>
         <label htmlFor="displayName">Name</label>
         <input

@@ -235,7 +235,7 @@ export async function saveProfile(_previousState, formData) {
     .single();
 
   if (error || !updatedProfile) {
-    throw new Error("Your profile could not be saved. Please try again.");
+    return { message: "Your profile could not be saved. Please try again." };
   }
 
   revalidatePath("/dashboard");

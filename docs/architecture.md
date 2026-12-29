@@ -50,6 +50,7 @@ Future user-owned domain tables should include an ownership key, timestamps, con
 - `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` are the only Supabase credentials used by the app. A service-role key is not needed in browser or server code for this foundation.
 - `proxy.js` refreshes auth cookies. Protected layouts and server actions independently verify the user with `auth.getUser()`.
 - Server Actions validate input before calling Supabase. Profile writes are scoped to the verified user ID and remain subject to RLS.
+- Profile edits save automatically after a short debounce, with a manual save option and visible status. Other domains will use the same save feedback pattern when implemented.
 - The auth callback only accepts local-path redirects. OAuth/email confirmation URLs must be configured in Supabase to match local and deployed origins.
 - Storage buckets and policies will be introduced with the upload-owning feature, not as public buckets in the foundation.
 
