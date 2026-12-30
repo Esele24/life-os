@@ -44,6 +44,7 @@ export default function AuthForm({
   title,
   description,
   notice,
+  successNotice,
 }) {
   const [state, formAction] = useActionState(action, {});
   const fieldErrors = state?.fieldErrors ?? {};
@@ -65,6 +66,11 @@ export default function AuthForm({
       {notice ? (
         <p className={styles.formError} role="alert">
           {notice}
+        </p>
+      ) : null}
+      {successNotice ? (
+        <p className={styles.formSuccess} role="status">
+          {successNotice}
         </p>
       ) : null}
 

@@ -21,19 +21,20 @@ const profileSchema = z.object({
   yearTheme: z
     .string()
     .trim()
-    .min(1, "Enter a theme for 2027.")
     .max(80, "Use 80 characters or fewer."),
   wordForYear: z
     .string()
     .trim()
-    .min(1, "Enter a word for the year.")
     .max(40, "Use 40 characters or fewer."),
   declaration: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
   currencyCode: z
     .string()
     .trim()
     .toUpperCase()
-    .regex(/^[A-Z]{3}$/, "Enter a three-letter currency code."),
+    .refine(
+      (value) => value === "" || /^[A-Z]{3}$/.test(value),
+      "Enter a three-letter currency code or leave this blank.",
+    ),
 });
 
 function getValues(formData, names) {

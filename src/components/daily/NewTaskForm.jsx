@@ -15,7 +15,7 @@ function AddButton() {
   );
 }
 
-export default function NewTaskForm({ date }) {
+export default function NewTaskForm({ date, goals }) {
   const [state, formAction] = useActionState(addDailyTask, {});
   const fieldErrors = state?.fieldErrors ?? {};
 
@@ -62,6 +62,21 @@ export default function NewTaskForm({ date }) {
             <option value="low">Low</option>
           </select>
         </div>
+      </div>
+
+      <div className={styles.goalField}>
+        <label htmlFor="new-task-goal">Linked goal (optional)</label>
+        <select id="new-task-goal" name="goalId" defaultValue="">
+          <option value="">No linked goal</option>
+          {goals.map((goal) => (
+            <option key={goal.id} value={goal.id}>
+              {goal.title}
+            </option>
+          ))}
+        </select>
+        {fieldErrors.goalId ? (
+          <p className={styles.fieldError}>{fieldErrors.goalId[0]}</p>
+        ) : null}
       </div>
 
       <div className={styles.detailsField}>

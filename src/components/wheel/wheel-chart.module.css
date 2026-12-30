@@ -1,0 +1,120 @@
+.chartPanel {
+  min-width: 0;
+  align-self: start;
+  padding: clamp(1.15rem, 3vw, 1.8rem);
+  border: 1px solid var(--color-ink);
+  border-radius: var(--radius-md);
+  color: var(--color-ivory);
+  background: var(--color-ink);
+}
+
+.chartHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chartHeading h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.chartHeading p {
+  margin: 0;
+  color: rgb(250 245 232 / 75%);
+  font-size: 0.72rem;
+  text-align: right;
+}
+
+.chart {
+  display: block;
+  width: min(100%, 24rem);
+  height: auto;
+  margin: 0.8rem auto 0;
+  overflow: visible;
+}
+
+.rings circle,
+.spokes line {
+  fill: none;
+  stroke: rgb(220 187 135 / 38%);
+  stroke-width: 1;
+}
+
+.rings circle:last-child {
+  stroke: var(--color-gold);
+  stroke-width: 1.5;
+}
+
+.ratingShape {
+  fill: rgb(220 187 135 / 20%);
+  stroke: var(--color-gold);
+  stroke-linejoin: round;
+  stroke-width: 2.5;
+}
+
+.points circle {
+  fill: var(--color-ivory);
+  stroke: var(--color-gold);
+  stroke-width: 2.5;
+}
+
+.chartStatus {
+  margin: 0.25rem 0 0.75rem;
+  color: rgb(250 245 232 / 82%);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+
+.chartLegend {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chartLegend li {
+  display: flex;
+  min-width: 0;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgb(250 245 232 / 15%);
+  font-size: 0.76rem;
+}
+
+.chartLegend li span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.chartLegend strong {
+  flex: 0 0 auto;
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.emptyChart {
+  max-width: 22rem;
+  margin: 0.85rem 0 0;
+  color: rgb(250 245 232 / 82%);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+
+@media (max-width: 480px) {
+  .chartHeading {
+    align-items: start;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .chartHeading p {
+    text-align: left;
+  }
+}

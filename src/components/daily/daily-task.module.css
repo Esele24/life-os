@@ -65,6 +65,20 @@
   overflow-wrap: anywhere;
 }
 
+.taskGoal {
+  display: inline-block;
+  margin-top: 0.35rem;
+  color: var(--color-burgundy);
+  font-size: 0.73rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.taskGoal:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .completed .taskTitleBlock h3 {
   color: var(--color-muted);
   text-decoration: line-through;
@@ -149,6 +163,7 @@
 }
 
 .editForm > input,
+.editForm > select,
 .editForm textarea,
 .editOptions input,
 .editOptions select {
@@ -160,6 +175,16 @@
   color: var(--color-text);
   background: #fff;
   font-size: 0.78rem;
+}
+
+.editForm > input:focus-visible,
+.editForm > select:focus-visible,
+.editForm textarea:focus-visible,
+.editOptions input:focus-visible,
+.editOptions select:focus-visible {
+  border-color: var(--color-burgundy-soft);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(122 28 44 / 14%);
 }
 
 .editForm textarea {

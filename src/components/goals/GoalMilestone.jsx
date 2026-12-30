@@ -27,7 +27,12 @@ function formatGoalDate(value) {
   }).format(new Date(`${value}T12:00:00.000Z`));
 }
 
-export default function GoalMilestone({ goalId, milestone, isActive }) {
+export default function GoalMilestone({
+  goalId,
+  milestone,
+  isActive,
+  allowDelete = true,
+}) {
   const [state, formAction] = useActionState(setGoalMilestoneCompleted, {});
   const [deleteState, deleteAction] = useActionState(deleteGoalMilestone, {});
   const isComplete = Boolean(milestone.completed_at);
@@ -45,7 +50,7 @@ export default function GoalMilestone({ goalId, milestone, isActive }) {
           {isComplete ? "✓" : "○"}
         </span>
         <div>
-          <h4>{milestone.title}</h4>
+          <h5>{milestone.title}</h5>
           {milestone.target_date ? (
             <p>Target: {formatGoalDate(milestone.target_date)}</p>
           ) : null}
@@ -70,21 +75,23 @@ export default function GoalMilestone({ goalId, milestone, isActive }) {
               {isComplete ? "Reopen" : "Complete"}
             </MilestoneButton>
           </form>
-          <form action={deleteAction} onSubmit={confirmDelete}>
-            <input type="hidden" name="goalId" value={goalId} />
-            <input type="hidden" name="milestoneId" value={milestone.id} />
-            <input
-              type="hidden"
-              name="expectedUpdatedAt"
-              value={milestone.updated_at}
-            />
-            <MilestoneButton
-              className={styles.deleteMilestoneButton}
-              pendingText="Deleting…"
-            >
-              Delete
-            </MilestoneButton>
-          </form>
+          {allowDelete ? (
+            <form action={deleteAction} onSubmit={confirmDelete}>
+              <input type="hidden" name="goalId" value={goalId} />
+              <input type="hidden" name="milestoneId" value={milestone.id} />
+              <input
+                type="hidden"
+                name="expectedUpdatedAt"
+                value={milestone.updated_at}
+              />
+              <MilestoneButton
+                className={styles.deleteMilestoneButton}
+                pendingText="Deleting…"
+              >
+                Delete
+              </MilestoneButton>
+            </form>
+          ) : null}
         </div>
       ) : (
         <span className={styles.milestoneStatus}>
@@ -100,11 +107,11 @@ export default function GoalMilestone({ goalId, milestone, isActive }) {
           {state.success}
         </p>
       ) : null}
-      {deleteState?.message ? (
+      {allowDelete && deleteState?.message ? (
         <p className={styles.actionError} role="alert">
           {deleteState.message}
         </p>
-      ) : deleteState?.success ? (
+      ) : allowDelete && deleteState?.success ? (
         <p className={styles.actionSuccess} role="status">
           {deleteState.success}
         </p>

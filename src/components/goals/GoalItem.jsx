@@ -119,6 +119,33 @@ export default function GoalItem({ goal, milestones }) {
                 </GoalButton>
               </form>
             </>
+          ) : isCompleted ? (
+            <>
+              <form action={statusAction}>
+                <input type="hidden" name="goalId" value={id} />
+                <input type="hidden" name="status" value="active" />
+                <input
+                  type="hidden"
+                  name="expectedUpdatedAt"
+                  value={goal.updated_at}
+                />
+                <GoalButton className={styles.secondaryButton}>
+                  Reopen goal
+                </GoalButton>
+              </form>
+              <form action={statusAction}>
+                <input type="hidden" name="goalId" value={id} />
+                <input type="hidden" name="status" value="archived" />
+                <input
+                  type="hidden"
+                  name="expectedUpdatedAt"
+                  value={goal.updated_at}
+                />
+                <GoalButton className={styles.secondaryButton}>
+                  Archive
+                </GoalButton>
+              </form>
+            </>
           ) : (
             <form action={statusAction}>
               <input type="hidden" name="goalId" value={id} />
@@ -172,8 +199,11 @@ export default function GoalItem({ goal, milestones }) {
         )}
       </div>
 
-      <section className={styles.milestones} aria-label={`Milestones for ${goal.title}`}>
-        <h4>Milestones</h4>
+      <section
+        className={styles.milestones}
+        aria-labelledby={`milestones-heading-${id}`}
+      >
+        <h4 id={`milestones-heading-${id}`}>Milestones</h4>
         {milestones.length > 0 ? (
           <ul className={styles.milestoneList}>
             {milestones.map((milestone) => (

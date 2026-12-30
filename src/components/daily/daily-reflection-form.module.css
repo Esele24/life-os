@@ -43,7 +43,7 @@
 
 .fields {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.9rem;
 }
 
@@ -73,6 +73,23 @@
   resize: vertical;
 }
 
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid #d9cfc5;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: white;
+  font-size: 0.82rem;
+}
+
+.field select:focus-visible {
+  border-color: var(--color-burgundy-soft);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(122 28 44 / 14%);
+}
+
 .field textarea:focus-visible {
   border-color: var(--color-burgundy-soft);
   outline: 0;
@@ -80,6 +97,10 @@
 }
 
 .field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.field select[aria-invalid="true"] {
   border-color: var(--color-danger);
 }
 

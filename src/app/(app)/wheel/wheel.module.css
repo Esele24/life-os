@@ -1,0 +1,228 @@
+.page {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.header {
+  display: flex;
+  min-width: 0;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.intro {
+  max-width: 45rem;
+}
+
+.sectionLabel {
+  margin: 0 0 0.45rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.header h1,
+.invalidDate h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.intro > p:last-child {
+  max-width: 42rem;
+  margin: 0.65rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.dateControls {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 0.65rem;
+}
+
+.dayLinks {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.3rem;
+}
+
+.dayLink,
+.todayLink {
+  display: inline-flex;
+  min-height: 2.3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.55rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  font-size: 0.78rem;
+}
+
+.dayLink:hover,
+.todayLink:hover {
+  background: rgb(74 12 23 / 7%);
+}
+
+.todayLink {
+  font-weight: 650;
+}
+
+.dateForm {
+  display: grid;
+  gap: 0.3rem;
+}
+
+.dateForm > label {
+  color: var(--color-muted);
+  font-size: 0.7rem;
+}
+
+.dateInputGroup {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dateInputGroup input,
+.dateInputGroup button {
+  min-height: 2.3rem;
+  border: 1px solid #d8cbbd;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: 0.75rem;
+}
+
+.dateInputGroup input {
+  min-width: 9rem;
+  padding: 0.4rem 0.5rem;
+  color: var(--color-text);
+}
+
+.dateInputGroup button {
+  padding: 0.35rem 0.65rem;
+  color: var(--color-burgundy);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.workspace {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 0.9fr) minmax(20rem, 1.1fr);
+  align-items: start;
+  gap: clamp(1rem, 2.5vw, 1.8rem);
+}
+
+.areasPanel {
+  min-width: 0;
+  padding: clamp(1.15rem, 2.5vw, 1.6rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.45rem;
+}
+
+.panelHeading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.formNote {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+
+.areaList {
+  display: grid;
+  gap: 0.7rem;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.emptyState {
+  margin: 1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.invalidDate {
+  max-width: 35rem;
+  padding: 1rem 0;
+}
+
+.invalidDate > p:not(.sectionLabel) {
+  color: var(--color-muted);
+  line-height: 1.65;
+}
+
+.invalidDate a {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 1000px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .dateControls {
+    width: 100%;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: end;
+  }
+
+  .dayLinks {
+    justify-content: start;
+  }
+
+  .workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .dateControls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dayLinks {
+    justify-content: space-between;
+  }
+
+  .dateInputGroup input {
+    min-width: 0;
+    flex: 1;
+  }
+}

@@ -54,7 +54,13 @@ export default async function DailyPage({ searchParams }) {
     redirect("/login");
   }
 
-  const [planResult, tasksResult, timeBlocksResult, reflectionResult] =
+  const [
+    planResult,
+    tasksResult,
+    timeBlocksResult,
+    reflectionResult,
+    goalsResult,
+  ] =
     await Promise.all([
       supabase
         .from("daily_plans")
@@ -67,7 +73,7 @@ export default async function DailyPage({ searchParams }) {
       supabase
         .from("tasks")
         .select(
-          "id, title, details, due_time, priority, completed_at, updated_at",
+          "id, title, details, due_time, priority, completed_at, goal_id, updated_at",
         )
         .eq("user_id", userData.user.id)
         .eq("scheduled_date", date)
@@ -82,10 +88,17 @@ export default async function DailyPage({ searchParams }) {
         .order("start_time", { ascending: true }),
       supabase
         .from("daily_reflections")
-        .select("wins, lessons, tomorrow_focus, updated_at")
+        .select(
+          "feeling, gratitude, wins, lessons, challenges, shortcomings, promises_kept, tomorrow_focus, updated_at",
+        )
         .eq("user_id", userData.user.id)
         .eq("reflection_date", date)
         .maybeSingle(),
+      supabase
+        .from("goals")
+        .select("id, title, status")
+        .eq("user_id", userData.user.id)
+        .order("created_at", { ascending: true }),
     ]);
 
   if (planResult.error) {
@@ -100,8 +113,14 @@ export default async function DailyPage({ searchParams }) {
   if (reflectionResult.error) {
     throw new Error("Your reflection could not be loaded. Please try again.");
   }
+  if (goalsResult.error) {
+    throw new Error("Your goals could not be loaded. Please try again.");
+  }
 
   const tasks = tasksResult.data ?? [];
+  const goals = goalsResult.data ?? [];
+  const activeGoals = goals.filter((goal) => goal.status === "active");
+  const goalsById = new Map(goals.map((goal) => [goal.id, goal]));
   const timeBlocks = timeBlocksResult.data ?? [];
   const completeCount = tasks.filter((task) => task.completed_at).length;
   const previousDate = shiftIsoDate(date, -1);
@@ -165,7 +184,7 @@ export default async function DailyPage({ searchParams }) {
             ) : null}
           </div>
 
-          <NewTaskForm date={date} />
+          <NewTaskForm date={date} goals={activeGoals} />
 
           {tasks.length > 0 ? (
             <ul className={styles.taskList}>
@@ -174,6 +193,8 @@ export default async function DailyPage({ searchParams }) {
                   key={`${task.id}:${task.updated_at}`}
                   date={date}
                   task={task}
+                  activeGoals={activeGoals}
+                  linkedGoal={goalsById.get(task.goal_id) ?? null}
                 />
               ))}
             </ul>

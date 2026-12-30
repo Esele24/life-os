@@ -1,6 +1,7 @@
 .shell {
   display: grid;
   min-height: 100svh;
+  min-width: 0;
   grid-template-columns: 16rem minmax(0, 1fr);
   background: var(--color-ivory);
 }
@@ -38,7 +39,11 @@
 
 .navigation {
   display: grid;
+  min-height: 0;
+  flex: 1;
   gap: 0.35rem;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
 }
 
 .navLink {
@@ -116,12 +121,12 @@
 
 .main {
   width: min(100%, 78rem);
+  min-width: 0;
   margin: 0 auto;
   padding: clamp(1.5rem, 4vw, 4rem);
 }
 
-.mobileHeader,
-.mobileNavigation {
+.mobileHeader {
   display: none;
 }
 
@@ -137,7 +142,6 @@
 
   .contentColumn {
     min-height: 100svh;
-    padding-bottom: 5.2rem;
   }
 
   .mobileHeader {
@@ -145,12 +149,17 @@
     z-index: 5;
     top: 0;
     display: flex;
-    min-height: 3.75rem;
+    width: 100%;
+    min-width: 0;
+    min-height: 4rem;
     align-items: center;
     justify-content: space-between;
-    padding: 0.4rem 1.1rem;
+    gap: 1rem;
+    padding: max(0.45rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right)) 0.45rem
+      max(1rem, env(safe-area-inset-left));
     border-bottom: 1px solid var(--color-line);
-    background: rgb(250 245 232 / 96%);
+    background: var(--color-paper);
     backdrop-filter: blur(12px);
   }
 
@@ -159,42 +168,130 @@
     font-size: 0.95rem;
   }
 
-  .main {
-    padding: 1.5rem 1.1rem 2rem;
-  }
-
-  .mobileNavigation {
-    position: fixed;
-    z-index: 10;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    display: grid;
-    min-height: 4.35rem;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    padding: 0.35rem max(0.65rem, env(safe-area-inset-left))
-      calc(0.35rem + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--color-line);
-    background: var(--color-paper);
-  }
-
-  .mobileLink {
-    display: flex;
-    min-height: 3.4rem;
-    flex-direction: column;
+  .menuButton {
+    display: inline-flex;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    gap: 0.2rem;
+    gap: 0.45rem;
+    padding: 0.45rem 0.7rem;
+    border: 1px solid #d7c9b9;
     border-radius: var(--radius-sm);
-    color: var(--color-muted);
-    font-size: 0.63rem;
-    line-height: 1.1;
-    text-align: center;
+    color: var(--color-burgundy);
+    background: var(--color-paper);
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
   }
 
-  .mobileActive {
-    color: var(--color-burgundy);
-    font-weight: 600;
+  .menuButton:hover,
+  .drawerClose:hover {
+    background: var(--color-ivory);
+  }
+
+  .mobileDrawer {
+    position: fixed;
+    inset: 0;
+    display: none;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    color: var(--color-ivory);
+    background: transparent;
+  }
+
+  .mobileDrawer[open] {
+    display: flex;
+  }
+
+  .mobileDrawer::backdrop {
+    background: rgb(30 3 8 / 48%);
+  }
+
+  .drawerPanel {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    width: min(21rem, 86vw);
+    min-width: 0;
+    height: 100%;
+    flex: 0 0 auto;
+    flex-direction: column;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+    padding: max(1.1rem, env(safe-area-inset-top))
+      max(1rem, env(safe-area-inset-right))
+      max(1.1rem, env(safe-area-inset-bottom))
+      max(1rem, env(safe-area-inset-left));
+    border-right: 1px solid rgb(250 245 232 / 12%);
+    color: var(--color-ivory);
+    background: var(--color-ink);
+    box-shadow: 12px 0 32px rgb(30 3 8 / 18%);
+  }
+
+  .drawerHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .drawerHeader .brand {
+    color: var(--color-ivory);
+  }
+
+  .drawerClose {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid rgb(250 245 232 / 20%);
+    border-radius: var(--radius-sm);
+    color: var(--color-ivory);
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .drawerHeading {
+    margin: 2.2rem 0 0.65rem 0.65rem;
+    color: rgb(250 245 232 / 56%);
+    font-size: 0.75rem;
+  }
+
+  .drawerNavigation {
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .drawerBackdrop {
+    position: absolute;
+    z-index: 0;
+    inset: 0 0 0 min(21rem, 86vw);
+    width: calc(100% - min(21rem, 86vw));
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .drawerBackdrop:focus-visible {
+    outline: 3px solid var(--color-gold);
+    outline-offset: -6px;
+  }
+
+  .main {
+    padding: 1.25rem max(1rem, env(safe-area-inset-right))
+      2rem max(1rem, env(safe-area-inset-left));
   }
 }
 

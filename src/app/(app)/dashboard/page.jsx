@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { ArrowUpRight, ChevronLeft, ChevronRight, Compass } from "lucide-react";
+import DashboardCustomizer from "@/components/dashboard/DashboardCustomizer";
+import DashboardGreeting from "@/components/dashboard/DashboardGreeting";
 import LocalTodayRedirect from "@/components/daily/LocalTodayRedirect";
 import ProgressRing from "@/components/dashboard/ProgressRing";
+import { getCalendarYearProgress } from "@/lib/dashboard.mjs";
+import { normalizeDashboardLayout } from "@/lib/dashboard-widgets.mjs";
 import { isIsoDate, shiftIsoDate } from "@/lib/dates.mjs";
 import { getRoutineProgress } from "@/lib/routines.mjs";
 import { isMissingAuthSession } from "@/lib/supabase/auth-errors.mjs";
@@ -25,9 +29,15 @@ function formatDashboardDate(value, options = {}) {
 function isReflectionStarted(reflection) {
   return Boolean(
     reflection &&
-      [reflection.wins, reflection.lessons, reflection.tomorrow_focus].some(
-        (value) => value.trim().length > 0,
-      ),
+      ([
+        reflection.feeling,
+        reflection.gratitude,
+        reflection.wins,
+        reflection.lessons,
+        reflection.challenges,
+        reflection.shortcomings,
+        reflection.tomorrow_focus,
+      ].some((value) => value?.trim().length > 0) || reflection.promises_kept),
   );
 }
 
@@ -78,7 +88,7 @@ export default async function DashboardPage({ searchParams }) {
     supabase
       .from("profiles")
       .select(
-        "display_name, year_theme, word_for_year, personal_declaration",
+        "display_name, year_theme, word_for_year, personal_declaration, dashboard_layout",
       )
       .eq("id", userData.user.id)
       .single(),
@@ -102,7 +112,9 @@ export default async function DashboardPage({ searchParams }) {
       .order("start_time", { ascending: true }),
     supabase
       .from("daily_reflections")
-      .select("wins, lessons, tomorrow_focus")
+      .select(
+        "feeling, gratitude, wins, lessons, challenges, shortcomings, promises_kept, tomorrow_focus",
+      )
       .eq("user_id", userData.user.id)
       .eq("reflection_date", date)
       .maybeSingle(),
@@ -204,22 +216,29 @@ export default async function DashboardPage({ searchParams }) {
   const nextDate = shiftIsoDate(date, 1);
   const plan = planResult.data;
   const reflectionStarted = isReflectionStarted(reflectionResult.data);
+  const hasPersonalDirection = Boolean(
+    profile.word_for_year ||
+      profile.year_theme ||
+      profile.personal_declaration,
+  );
   const topPriorities = [
     plan?.priority_one,
     plan?.priority_two,
     plan?.priority_three,
   ].filter(Boolean);
+  const dashboardLayout = normalizeDashboardLayout(profile.dashboard_layout);
+  const visibleWidgets = new Set(dashboardLayout.visible);
+  const widgetOrder = Object.fromEntries(
+    dashboardLayout.order.map((id, index) => [id, index]),
+  );
+  const annualProgress = getCalendarYearProgress(date);
 
   return (
     <div className={styles.dashboard}>
       <header className={styles.pageHeader}>
         <div>
           <p className={styles.dateLabel}>Your personal workspace</p>
-          <h1>
-            {profile.display_name
-              ? `Welcome, ${profile.display_name}.`
-              : "Welcome to LIFE OS."}
-          </h1>
+          <DashboardGreeting displayName={profile.display_name} />
         </div>
         <Link className={styles.profileLink} href="/profile">
           Edit profile <ArrowUpRight size={17} aria-hidden="true" />
@@ -268,8 +287,16 @@ export default async function DashboardPage({ searchParams }) {
         </div>
       </div>
 
+      <DashboardCustomizer initialLayout={dashboardLayout} />
+
       <div className={styles.overviewGrid}>
-        <section className={styles.focusPanel} aria-labelledby="focus-heading">
+        <div
+          className={styles.widgetSlot}
+          data-widget="focus"
+          style={{ order: widgetOrder.focus }}
+          hidden={!visibleWidgets.has("focus")}
+        >
+          <section className={styles.focusPanel} aria-labelledby="focus-heading">
           <div className={styles.focusHeading}>
             <div>
               <p className={styles.eyebrow}>Your direction</p>
@@ -302,47 +329,88 @@ export default async function DashboardPage({ searchParams }) {
               Your top priorities will show here, ready to guide the day.
             </p>
           )}
-        </section>
+          </section>
+        </div>
 
-        <section
-          className={styles.progressPanel}
-          aria-labelledby="progress-heading"
+        <div
+          className={styles.widgetSlot}
+          data-widget="progress"
+          style={{ order: widgetOrder.progress }}
+          hidden={!visibleWidgets.has("progress")}
         >
-          <div className={styles.progressHeading}>
-            <p className={styles.progressEyebrow}>Measured from your check-ins</p>
-            <h2 id="progress-heading">Today’s progress</h2>
-          </div>
-          <div className={styles.ringGrid}>
-            <ProgressRing
-              label="Tasks"
-              completed={todayCompletedTasks.length}
-              total={todayTasks.length}
-              href={`/daily?date=${date}`}
-              emptyText="No tasks planned"
-            />
-            <ProgressRing
-              label="Habits"
-              completed={completedHabitIds.size}
-              total={activeHabits.length}
-              href={`/habits?date=${date}`}
-              emptyText="No active habits"
-            />
-            <ProgressRing
-              label="Routines"
-              completed={routineProgress.completed}
-              total={routineProgress.total}
-              href={`/routines?date=${date}`}
-              emptyText={
-                activeRoutines.length > 0
-                  ? "Add steps to start"
-                  : "No active routines"
-              }
-            />
-          </div>
-        </section>
-      </div>
+          <section
+            className={styles.progressPanel}
+            aria-labelledby="progress-heading"
+          >
+            <div className={styles.progressHeading}>
+              <p className={styles.progressEyebrow}>
+                Measured from your check-ins
+              </p>
+              <h2 id="progress-heading">Today’s progress</h2>
+            </div>
+            <div className={styles.ringGrid}>
+              <ProgressRing
+                label="Tasks"
+                completed={todayCompletedTasks.length}
+                total={todayTasks.length}
+                href={`/daily?date=${date}`}
+                emptyText="No tasks planned"
+              />
+              <ProgressRing
+                label="Habits"
+                completed={completedHabitIds.size}
+                total={activeHabits.length}
+                href={`/habits?date=${date}`}
+                emptyText="No active habits"
+              />
+              <ProgressRing
+                label="Routines"
+                completed={routineProgress.completed}
+                total={routineProgress.total}
+                href={`/routines?date=${date}`}
+                emptyText={
+                  activeRoutines.length > 0
+                    ? "Add steps to start"
+                    : "No active routines"
+                }
+              />
+            </div>
+          </section>
+        </div>
 
-      <section className={styles.weekPanel} aria-labelledby="week-heading">
+        <div
+          className={styles.widgetSlot}
+          data-widget="year"
+          style={{ order: widgetOrder.year }}
+          hidden={!visibleWidgets.has("year")}
+        >
+          <section className={styles.yearPanel} aria-labelledby="year-heading">
+            <p className={styles.eyebrow}>Calendar calculation for this date</p>
+            <h2 id="year-heading">2027 calendar</h2>
+            <div className={styles.yearStats}>
+              <p>
+                <strong>{annualProgress.progressPercent}%</strong>
+                <span>of the year elapsed</span>
+              </p>
+              <p>
+                <strong>{annualProgress.daysRemaining}</strong>
+                <span>days until December 31</span>
+              </p>
+            </div>
+            <p className={styles.yearNote}>
+              Calculated from {formatDashboardDate(date)}. This tracks calendar
+              time, not personal goal progress.
+            </p>
+          </section>
+        </div>
+
+        <div
+          className={styles.widgetSlot}
+          data-widget="week"
+          style={{ order: widgetOrder.week }}
+          hidden={!visibleWidgets.has("week")}
+        >
+          <section className={styles.weekPanel} aria-labelledby="week-heading">
         <div className={styles.weekHeading}>
           <div>
             <p className={styles.eyebrow}>A record, not a rating</p>
@@ -402,10 +470,19 @@ export default async function DashboardPage({ searchParams }) {
         <p className={styles.weekFootnote}>
           Completed habits per day. Select a day to review its check-ins.
         </p>
-      </section>
+          </section>
+        </div>
 
-      <div className={styles.lowerGrid}>
-        <section className={styles.schedulePanel} aria-labelledby="schedule-heading">
+        <div
+          className={styles.widgetSlot}
+          data-widget="schedule"
+          style={{ order: widgetOrder.schedule }}
+          hidden={!visibleWidgets.has("schedule")}
+        >
+          <section
+            className={styles.schedulePanel}
+            aria-labelledby="schedule-heading"
+          >
           <div className={styles.panelHeading}>
             <div>
               <p className={styles.eyebrow}>Your calendar</p>
@@ -442,20 +519,44 @@ export default async function DashboardPage({ searchParams }) {
               something that matters.
             </p>
           )}
-        </section>
+          </section>
+        </div>
 
-        <section className={styles.identityPanel} aria-labelledby="identity-heading">
+        <div
+          className={styles.widgetSlot}
+          data-widget="identity"
+          style={{ order: widgetOrder.identity }}
+          hidden={!visibleWidgets.has("identity")}
+        >
+          <section
+            className={styles.identityPanel}
+            aria-labelledby="identity-heading"
+          >
           <div className={styles.identityTop}>
             <span className={styles.yearMark} aria-hidden="true">
               <Compass size={21} strokeWidth={1.7} />
             </span>
             <div>
               <p className={styles.eyebrow}>Your 2027 direction</p>
-              <h2 id="identity-heading">{profile.word_for_year}</h2>
+              {profile.word_for_year ? (
+                <h2 id="identity-heading">{profile.word_for_year}</h2>
+              ) : null}
             </div>
           </div>
-          <p className={styles.yearTheme}>{profile.year_theme}</p>
-          <p className={styles.declaration}>{profile.personal_declaration}</p>
+          {profile.year_theme ? (
+            <p className={styles.yearTheme}>{profile.year_theme}</p>
+          ) : null}
+          {profile.personal_declaration ? (
+            <p className={styles.declaration}>
+              {profile.personal_declaration}
+            </p>
+          ) : null}
+          {!hasPersonalDirection ? (
+            <p className={styles.identityEmpty}>
+              Your own word, theme, and declaration will appear here when you
+              add them to your profile.
+            </p>
+          ) : null}
           <div className={styles.identityFooter}>
             <span>
               {weekCompletedTasks.length}{" "}
@@ -466,26 +567,34 @@ export default async function DashboardPage({ searchParams }) {
               Review today <ArrowUpRight size={16} aria-hidden="true" />
             </Link>
           </div>
-        </section>
-      </div>
+          </section>
+        </div>
 
-      <Link
-        className={styles.reflectionLink}
-        href={`/daily?date=${date}#reflection-heading`}
-      >
-        <span>
-          <strong>End-of-day reflection</strong>
-          <small>
-            {reflectionStarted
-              ? "You’ve started reflecting on this day."
-              : "Leave a few honest notes about this day."}
-          </small>
-        </span>
-        <span className={styles.reflectionAction}>
-          {reflectionStarted ? "Continue" : "Begin"}
-          <ArrowUpRight size={16} aria-hidden="true" />
-        </span>
-      </Link>
+        <div
+          className={styles.widgetSlot}
+          data-widget="reflection"
+          style={{ order: widgetOrder.reflection }}
+          hidden={!visibleWidgets.has("reflection")}
+        >
+          <Link
+            className={styles.reflectionLink}
+            href={`/daily?date=${date}#reflection-heading`}
+          >
+            <span>
+              <strong>End-of-day reflection</strong>
+              <small>
+                {reflectionStarted
+                  ? "You’ve started reflecting on this day."
+                  : "Leave a few honest notes about this day."}
+              </small>
+            </span>
+            <span className={styles.reflectionAction}>
+              {reflectionStarted ? "Continue" : "Begin"}
+              <ArrowUpRight size={16} aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }

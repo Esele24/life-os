@@ -21,6 +21,13 @@ export default async function LoginPage({ searchParams }) {
           ? "That confirmation or reset link could not be verified. Request a fresh link and try again."
           : undefined
       }
+      successNotice={
+        params.accountDeleted === "1"
+          ? params.sessionWarning === "1"
+            ? "Your account and saved data were deleted. If you still see a signed-in page in another tab, close it and return here."
+            : "Your account and saved data were permanently deleted."
+          : undefined
+      }
     />
   );
 }

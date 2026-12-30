@@ -23,7 +23,10 @@ src/
       daily/
       habits/
       routines/
+      wheel/
       goals/
+      quarters/
+      challenges/
       profile/
     actions/                server-only form actions
     auth/callback/          Supabase PKCE callback handler
@@ -45,17 +48,27 @@ Each later workspace should live under a domain folder in `src/app/(app)/` and a
 
 `profiles.id` references `auth.users.id` with cascade deletion. A database trigger creates one profile for each new auth user. Profile RLS permits an authenticated user to select or update only the row whose `id` matches `auth.uid()`.
 
-The profile stores only user-editable settings and identity: display name, 2027 theme, word for the year, personal declaration, currency code, and timestamps. Its provided theme/word/declaration defaults come from the product specification; name stays blank. No activity records, Wheel of Life ratings, or analytics are seeded.
+The profile stores only user-editable settings and identity: display name, 2027 theme, word for the year, personal declaration, optional currency code, and timestamps. All personal fields start blank so each account owner can provide their own. No activity records, Wheel of Life ratings, or analytics are seeded.
+
+Dashboard widget visibility and ordering are stored as per-user JSON configuration on the profile. The Overview currently displays only existing profile, plan, task, habit, routine, schedule, and reflection records. Its 2027 calendar elapsed percentage and days-to-December-31 value are explicitly identified calendar calculations, not personal goal progress.
 
 The daily planning migration adds one `daily_plans` row per user and calendar date, with an intention and three priority fields. `tasks` stores scheduled date, time, priority, completion, and optional detail. Both tables have per-user RLS, constraints, and update timestamps. Daily plan saves and task mutations compare the last-read `updated_at` value so stale edits produce a reload prompt instead of silently replacing a newer change.
 
-The next daily migration adds one private `daily_reflections` record per user and date, plus independently editable `time_blocks`. Reflection notes cover wins, adjustments, and tomorrow's focus. Time blocks are sorted by start time; a PostgreSQL exclusion constraint rejects overlaps atomically, including concurrent writes.
+The next daily migration adds one private `daily_reflections` record per user and date, plus independently editable `time_blocks`. Reflection notes cover feelings, gratitude, accomplishments, learning, challenges, shortcomings, promises kept, and a next-day improvement. Time blocks are sorted by start time; a PostgreSQL exclusion constraint rejects overlaps atomically, including concurrent writes.
 
 The habits migration adds user-owned habits and date-keyed check-ins. A composite foreign key ensures a check-in can reference only its owner's habit; RLS protects both tables. Archiving retains prior check-ins without reporting streaks or scores.
 
 The routines migration adds user-owned routines, ordered steps, and date-specific step check-ins. Composite foreign keys keep steps and check-ins attached to records owned by the same user; RLS protects every table. Routine completion on Overview is derived from all persisted step check-ins for the selected date.
 
-The Goals / Blueprint migration adds private goals with an optional reason and target date, plus dated milestones that can be completed independently. A composite foreign key keeps each milestone attached to its goal and owner. Goal progress is derived only from completed milestones; goals without milestones have no progress percentage. Goals can be completed, archived, reopened, or deleted. Daily tasks are not linked to goals yet.
+The Goals / Blueprint migration adds private goals with an optional reason and target date, plus dated milestones that can be completed independently. A composite foreign key keeps each milestone attached to its goal and owner. Goal progress is derived only from completed milestones; goals without milestones have no progress percentage. Goals can be completed, archived, reopened, or deleted. Daily tasks can optionally link to one goal; the composite owner foreign key prevents cross-user links, and deleting a goal clears its task links without deleting the tasks.
+
+The Quarter Planning migration adds one private plan per user, year, and calendar quarter, plus a join table for goals selected into each quarter. Both sides of the join are protected by composite owner foreign keys and RLS. A quarter's progress counts only assigned-goal milestones whose target dates fall inside the selected quarter; completion is taken from each milestone's saved completion timestamp. Quarter focus and assignments do not create or alter daily tasks.
+
+The Challenges migration adds user-owned time-bounded challenges, one date-keyed check-in per challenge and day, and an optional one-to-one link to a goal. Composite owner foreign keys and RLS protect challenge records and links. Check-ins are accepted only within a challenge's start and end dates; each challenge displays its persisted check-in count without converting it into a streak or score.
+
+The Wheel of Life migration adds user-created life areas and one private 1–10 rating per area and assessment date, with an optional reflection note. Composite owner foreign keys and RLS protect ratings, and deleting an area explicitly deletes its rating history. The wheel is drawn only from saved ratings for the selected date; unrated areas are not treated as zero and there is no aggregate score or seeded category.
+
+Account deletion is available from the profile settings. It requires the signed-in user to type a confirmation phrase, then calls a no-argument, authenticated-only database function that deletes only the current `auth.users` row. Existing foreign-key cascades remove that account's profile and workspace data; the function uses a fixed empty search path and does not expose a service-role key.
 
 Habit and routine deletion requires an explicit confirmation and cascades to associated check-in history. Archiving is available when the user wants to keep that history.
 
@@ -80,7 +93,7 @@ Future user-owned domain tables should include an ownership key, timestamps, con
 4. Apply the SQL migrations in `supabase/migrations/` in filename order using the Supabase SQL editor or Supabase CLI.
 5. Start with `npm run dev`.
 
-Next.js does not apply database migrations automatically. The profile, daily planning, daily reflection/time-block, habits, routines, and goals screens each require their corresponding migrations.
+Next.js does not apply database migrations automatically. The profile, daily planning, daily reflection/time-block and expanded reflection, task-goal links, habits, routines, goals, quarter planning, challenges, Wheel of Life, account deletion, and dashboard customization features each require their corresponding migrations.
 
 ## Testing gates
 
@@ -90,4 +103,4 @@ For each phase, run lint and a production build, then verify that phase’s main
 
 - The app requires Supabase project credentials; authentication cannot complete until local/deployment environment variables and provider redirect settings are configured.
 - The installed Next.js version uses the `proxy.js` convention. Confirm the relevant installed docs before changing framework entry points.
-- Daily planning, habit tracking, routines, and goal planning are available once their migrations have been applied. Quarter planning and challenges are not yet implemented.
+- Daily planning, habit tracking, routines, goal planning, quarter planning, challenges, and Wheel of Life are available once their migrations have been applied.

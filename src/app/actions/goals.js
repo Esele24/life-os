@@ -27,6 +27,12 @@ function validationState(error) {
   };
 }
 
+function revalidateGoalPaths() {
+  revalidatePath("/goals");
+  revalidatePath("/quarters");
+  revalidatePath("/challenges");
+}
+
 function goalFields() {
   return {
     title: z
@@ -67,7 +73,7 @@ export async function createGoal(_previousState, formData) {
     return { message: "The goal could not be created. Please try again." };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return { success: "Goal created." };
 }
 
@@ -105,14 +111,14 @@ export async function updateGoal(_previousState, formData) {
     return { message: "The goal could not be saved. Please try again." };
   }
   if (!data) {
-    revalidatePath("/goals");
+    revalidateGoalPaths();
     return {
       conflict: true,
       message: "This goal changed or is no longer active. Reload before saving.",
     };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return { success: "Goal saved." };
 }
 
@@ -145,14 +151,14 @@ export async function setGoalStatus(_previousState, formData) {
     return { message: "The goal status could not be changed. Please try again." };
   }
   if (!data) {
-    revalidatePath("/goals");
+    revalidateGoalPaths();
     return {
       conflict: true,
       message: "This goal changed. Reload the latest version and try again.",
     };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return {
     success:
       result.data.status === "completed"
@@ -209,7 +215,7 @@ export async function addGoalMilestone(_previousState, formData) {
     return { message: "The milestone could not be added. Please try again." };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return { success: "Milestone added." };
 }
 
@@ -300,14 +306,14 @@ export async function setGoalMilestoneCompleted(_previousState, formData) {
     return { message: "The milestone could not be updated. Please try again." };
   }
   if (!data) {
-    revalidatePath("/goals");
+    revalidateGoalPaths();
     return {
       conflict: true,
       message: "This milestone changed. Reload the latest version and try again.",
     };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return {
     success:
       result.data.completed === "true"
@@ -350,14 +356,14 @@ export async function deleteGoalMilestone(_previousState, formData) {
     return { message: "The milestone could not be deleted. Please try again." };
   }
   if (!data) {
-    revalidatePath("/goals");
+    revalidateGoalPaths();
     return {
       conflict: true,
       message: "This milestone changed. Reload before deleting it.",
     };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return { success: "Milestone deleted." };
 }
 
@@ -386,6 +392,6 @@ export async function deleteGoal(_previousState, formData) {
     return { message: "This goal is no longer available." };
   }
 
-  revalidatePath("/goals");
+  revalidateGoalPaths();
   return { success: "Goal and its milestones deleted." };
 }

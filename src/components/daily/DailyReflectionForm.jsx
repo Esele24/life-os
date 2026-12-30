@@ -17,22 +17,46 @@ function SaveButton() {
 
 const reflectionFields = [
   {
+    name: "feeling",
+    column: "feeling",
+    label: "How did I feel today?",
+    placeholder: "Put a few words to how the day felt.",
+  },
+  {
+    name: "gratitude",
+    column: "gratitude",
+    label: "What am I grateful for?",
+    placeholder: "Name something specific from today.",
+  },
+  {
     name: "wins",
     column: "wins",
-    label: "What went well?",
-    placeholder: "Name something you’re glad you did or experienced.",
+    label: "What did I accomplish?",
+    placeholder: "Record what you actually did.",
   },
   {
     name: "lessons",
     column: "lessons",
-    label: "What would you adjust?",
-    placeholder: "Notice what you want to learn from today.",
+    label: "What did I learn?",
+    placeholder: "Capture a lesson or new understanding.",
+  },
+  {
+    name: "challenges",
+    column: "challenges",
+    label: "What challenged me?",
+    placeholder: "Describe what made today difficult.",
+  },
+  {
+    name: "shortcomings",
+    column: "shortcomings",
+    label: "Where did I fall short?",
+    placeholder: "Notice what you want to handle differently.",
   },
   {
     name: "tomorrowFocus",
     column: "tomorrow_focus",
-    label: "What matters tomorrow?",
-    placeholder: "Leave yourself one clear place to begin.",
+    label: "What should I improve tomorrow?",
+    placeholder: "Leave yourself one clear next step.",
   },
 ];
 
@@ -84,6 +108,21 @@ export default function DailyReflectionForm({ date, reflection }) {
             </div>
           );
         })}
+        <div className={styles.field}>
+          <label htmlFor="reflection-promisesKept">
+            Did I keep my promises?
+          </label>
+          <select
+            id="reflection-promisesKept"
+            name="promisesKept"
+            defaultValue={reflection?.promises_kept ?? ""}
+          >
+            <option value="">Choose if you want to reflect</option>
+            <option value="yes">Yes</option>
+            <option value="partly">Partly</option>
+            <option value="no">No</option>
+          </select>
+        </div>
       </div>
 
       {state?.message ? (

@@ -13,8 +13,8 @@ export default async function RegisterPage() {
       action={signUp}
       mode="register"
       configured={Boolean(getSupabaseConfig())}
-      title="Start with a promise"
-      description="Create your private LIFE OS account. Your personal name can be added later."
+      title="Create your account"
+      description="Create a private LIFE OS account, then add your own profile details when you’re ready."
     />
   );
 }

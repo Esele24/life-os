@@ -2,6 +2,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { redirect } from "next/navigation";
 import { isMissingAuthSession } from "@/lib/supabase/auth-errors.mjs";
 import ProfileForm from "./ProfileForm";
+import DeleteAccountForm from "@/components/profile/DeleteAccountForm";
 import styles from "./profile.module.css";
 
 export const metadata = { title: "My profile" };
@@ -37,6 +38,7 @@ export default async function ProfilePage() {
         <p>Keep the personal foundation of your workspace current.</p>
       </header>
       <ProfileForm profile={profile} />
+      <DeleteAccountForm />
     </div>
   );
 }

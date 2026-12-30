@@ -1,0 +1,311 @@
+.page {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.35rem, 2.8vw, 2rem);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 2rem;
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header > div:first-child {
+  max-width: 46rem;
+}
+
+.sectionLabel {
+  margin: 0 0 0.4rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.header h1,
+.invalid h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+
+.header > div:first-child > p:last-child {
+  max-width: 43rem;
+  margin: 0.65rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.6;
+}
+
+.quarterControls {
+  display: grid;
+  gap: 0.55rem;
+  flex: 0 0 auto;
+}
+
+.quarterLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.quarterLink,
+.disabledQuarterLink {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.35rem 0.5rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  font-size: 0.75rem;
+}
+
+.quarterLink:hover {
+  background: rgb(74 12 23 / 7%);
+}
+
+.disabledQuarterLink {
+  color: var(--color-muted);
+  opacity: 0.6;
+}
+
+.quarterForm {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.quarterForm > label {
+  color: var(--color-muted);
+  font-size: 0.68rem;
+}
+
+.quarterFormFields {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.quarterFormFields input,
+.quarterFormFields select,
+.quarterFormFields button {
+  min-height: 2.3rem;
+  border: 1px solid #d8cbbd;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  color: var(--color-text);
+  font-size: 0.74rem;
+}
+
+.quarterFormFields input {
+  width: 5.3rem;
+  padding: 0.4rem 0.5rem;
+}
+
+.quarterFormFields select {
+  padding: 0.35rem 0.5rem;
+}
+
+.quarterFormFields button {
+  padding: 0.35rem 0.65rem;
+  color: var(--color-burgundy);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.quarterHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.quarterHeading h2,
+.focusPanel h2,
+.panelHeading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.range {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.82rem;
+}
+
+.focusPanel,
+.goalsPanel {
+  min-width: 0;
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.focusPanel {
+  border-top: 3px solid var(--color-burgundy);
+}
+
+.summaryPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border-left: 3px solid var(--color-gold);
+  background: rgb(255 253 248 / 72%);
+}
+
+.summaryItem {
+  display: grid;
+  align-content: start;
+  gap: 0.3rem;
+}
+
+.summaryItem > span {
+  color: var(--color-muted);
+  font-size: 0.74rem;
+}
+
+.summaryItem strong {
+  color: var(--color-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryItem > p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.summaryProgress {
+  width: min(100%, 22rem);
+  height: 0.42rem;
+  accent-color: var(--color-burgundy);
+}
+
+.panelHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.goalList {
+  margin: 0;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 1rem 0 0.1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+
+.assignPanel {
+  display: grid;
+  gap: 0.7rem;
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.assignPanel h3 {
+  margin: 0;
+  color: var(--color-text);
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.assignEmpty,
+.measureNote {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.75rem;
+  line-height: 1.55;
+}
+
+.assignEmpty a {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.measureNote {
+  margin-top: 0.9rem;
+}
+
+.invalid {
+  max-width: 35rem;
+  padding: 1rem 0;
+}
+
+.invalid > p:not(.sectionLabel) {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.invalid a {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 920px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .quarterControls {
+    width: 100%;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+
+  .quarterLinks {
+    justify-content: start;
+  }
+}
+
+@media (max-width: 640px) {
+  .quarterHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .summaryPanel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panelHeading {
+    align-items: start;
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 520px) {
+  .quarterControls {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Check, RotateCcw, Trash2 } from "lucide-react";
@@ -25,12 +26,16 @@ function ActionButton({ children, className, ...props }) {
   );
 }
 
-export default function DailyTask({ date, task }) {
+export default function DailyTask({ date, task, activeGoals, linkedGoal }) {
   const [toggleState, toggleAction] = useActionState(toggleDailyTask, {});
   const [editState, editAction] = useActionState(editDailyTask, {});
   const [deleteState, deleteAction] = useActionState(deleteDailyTask, {});
   const completed = Boolean(task.completed_at);
   const dueTime = task.due_time?.slice(0, 5);
+  const goalOptions =
+    linkedGoal && !activeGoals.some((goal) => goal.id === linkedGoal.id)
+      ? [...activeGoals, linkedGoal]
+      : activeGoals;
 
   return (
     <li className={`${styles.task} ${completed ? styles.completed : ""}`}>
@@ -65,6 +70,14 @@ export default function DailyTask({ date, task }) {
         <div className={styles.taskTitleBlock}>
           <h3>{task.title}</h3>
           {task.details ? <p>{task.details}</p> : null}
+          {linkedGoal ? (
+            <Link className={styles.taskGoal} href="/goals">
+              Goal: {linkedGoal.title}
+              {linkedGoal.status !== "active"
+                ? ` (${linkedGoal.status})`
+                : ""}
+            </Link>
+          ) : null}
         </div>
 
         <div className={styles.taskMeta}>
@@ -110,6 +123,25 @@ export default function DailyTask({ date, task }) {
               maxLength={1000}
               defaultValue={task.details}
             />
+            <label htmlFor={`goal-${task.id}`}>Linked goal</label>
+            <select
+              id={`goal-${task.id}`}
+              name="goalId"
+              defaultValue={task.goal_id ?? ""}
+            >
+              <option value="">No linked goal</option>
+              {goalOptions.map((goal) => (
+                <option key={goal.id} value={goal.id}>
+                  {goal.title}
+                  {goal.status !== "active" ? ` (${goal.status})` : ""}
+                </option>
+              ))}
+            </select>
+            {editState?.fieldErrors?.goalId?.[0] ? (
+              <p className={styles.taskMessage} role="alert">
+                {editState.fieldErrors.goalId[0]}
+              </p>
+            ) : null}
             <div className={styles.editOptions}>
               <div>
                 <label htmlFor={`time-${task.id}`}>Time</label>

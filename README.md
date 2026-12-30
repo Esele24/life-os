@@ -12,7 +12,7 @@ LIFE OS is a personal development and life management workspace built with the N
 5. Apply the SQL files in `supabase/migrations/` in filename order using the Supabase SQL Editor or Supabase CLI.
 6. Start the development server with `npm run dev`.
 
-The app displays setup guidance until the public Supabase environment variables are present. Apply the migrations before using protected workspace screens. Current workspaces include the Overview, Daily Plan, Habits, Routines, and Goals.
+The app displays setup guidance until the public Supabase environment variables are present. Apply the migrations before using protected workspace screens. Current workspaces include the customizable Overview, Daily Plan, Habits, Routines, Wheel of Life, Goals, Quarter Planning, Challenges, and Profile.
 
 ## Checks
 

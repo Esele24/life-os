@@ -25,6 +25,10 @@ const dailyPlanSchema = z.object({
 
 const dailyTaskSchema = z.object({
   scheduledDate: dateSchema,
+  goalId: z.union([
+    z.literal(""),
+    z.string().uuid("Choose a valid goal."),
+  ]),
   title: z
     .string()
     .trim()
@@ -40,8 +44,13 @@ const dailyTaskSchema = z.object({
 
 const dailyReflectionSchema = z.object({
   reflectionDate: dateSchema,
+  feeling: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
+  gratitude: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
   wins: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
   lessons: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
+  challenges: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
+  shortcomings: z.string().trim().max(2000, "Use 2,000 characters or fewer."),
+  promisesKept: z.enum(["", "yes", "partly", "no"]),
   tomorrowFocus: z
     .string()
     .trim()
@@ -95,6 +104,28 @@ function conflictState(record = "item") {
     conflict: true,
     message: `This ${record} changed on another device. Reload the latest ${record} before saving again.`,
   };
+}
+
+async function validateGoalLink(supabase, userId, goalId) {
+  if (!goalId) {
+    return { goalId: null };
+  }
+
+  const { data, error } = await supabase
+    .from("goals")
+    .select("id")
+    .eq("id", goalId)
+    .eq("user_id", userId)
+    .maybeSingle();
+
+  if (error) {
+    return { error: "The linked goal could not be checked. Please try again." };
+  }
+  if (!data) {
+    return { error: "That goal is no longer available to this account." };
+  }
+
+  return { goalId: data.id };
 }
 
 export async function saveDailyPlan(_previousState, formData) {
@@ -163,7 +194,14 @@ export async function saveDailyPlan(_previousState, formData) {
 
 export async function addDailyTask(_previousState, formData) {
   const result = dailyTaskSchema.safeParse(
-    getValues(formData, ["scheduledDate", "title", "details", "dueTime", "priority"]),
+    getValues(formData, [
+      "scheduledDate",
+      "goalId",
+      "title",
+      "details",
+      "dueTime",
+      "priority",
+    ]),
   );
 
   if (!result.success) {
@@ -171,9 +209,19 @@ export async function addDailyTask(_previousState, formData) {
   }
 
   const { supabase, userId } = await getActionContext();
+  const goalLink = await validateGoalLink(
+    supabase,
+    userId,
+    result.data.goalId,
+  );
+  if (goalLink.error) {
+    return { message: goalLink.error };
+  }
+
   const { error } = await supabase.from("tasks").insert({
     user_id: userId,
     scheduled_date: result.data.scheduledDate,
+    goal_id: goalLink.goalId,
     title: result.data.title,
     details: result.data.details,
     due_time: result.data.dueTime || null,
@@ -239,6 +287,7 @@ export async function editDailyTask(_previousState, formData) {
     getValues(formData, [
       "taskId",
       "scheduledDate",
+      "goalId",
       "title",
       "details",
       "dueTime",
@@ -252,10 +301,20 @@ export async function editDailyTask(_previousState, formData) {
   }
 
   const { supabase, userId } = await getActionContext();
+  const goalLink = await validateGoalLink(
+    supabase,
+    userId,
+    result.data.goalId,
+  );
+  if (goalLink.error) {
+    return { message: goalLink.error };
+  }
+
   const { data, error } = await supabase
     .from("tasks")
     .update({
       scheduled_date: result.data.scheduledDate,
+      goal_id: goalLink.goalId,
       title: result.data.title,
       details: result.data.details,
       due_time: result.data.dueTime || null,
@@ -319,8 +378,13 @@ export async function saveDailyReflection(_previousState, formData) {
   const result = dailyReflectionSchema.safeParse(
     getValues(formData, [
       "reflectionDate",
+      "feeling",
+      "gratitude",
       "wins",
       "lessons",
+      "challenges",
+      "shortcomings",
+      "promisesKept",
       "tomorrowFocus",
       "expectedUpdatedAt",
     ]),
@@ -334,8 +398,13 @@ export async function saveDailyReflection(_previousState, formData) {
   const values = {
     user_id: userId,
     reflection_date: result.data.reflectionDate,
+    feeling: result.data.feeling,
+    gratitude: result.data.gratitude,
     wins: result.data.wins,
     lessons: result.data.lessons,
+    challenges: result.data.challenges,
+    shortcomings: result.data.shortcomings,
+    promises_kept: result.data.promisesKept || null,
     tomorrow_focus: result.data.tomorrowFocus,
   };
 
@@ -343,8 +412,13 @@ export async function saveDailyReflection(_previousState, formData) {
     const { data, error } = await supabase
       .from("daily_reflections")
       .update({
+        feeling: values.feeling,
+        gratitude: values.gratitude,
         wins: values.wins,
         lessons: values.lessons,
+        challenges: values.challenges,
+        shortcomings: values.shortcomings,
+        promises_kept: values.promises_kept,
         tomorrow_focus: values.tomorrow_focus,
       })
       .eq("user_id", userId)

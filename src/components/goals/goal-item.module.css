@@ -194,7 +194,7 @@
   background: var(--color-burgundy);
 }
 
-.milestoneCopy h4 {
+.milestoneCopy h5 {
   margin: 0;
   color: var(--color-text);
   font-size: 0.82rem;
@@ -203,7 +203,7 @@
   overflow-wrap: anywhere;
 }
 
-.complete .milestoneCopy h4 {
+.complete .milestoneCopy h5 {
   color: var(--color-muted);
 }
 

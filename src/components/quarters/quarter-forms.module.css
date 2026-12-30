@@ -1,0 +1,127 @@
+.focusForm {
+  display: grid;
+  justify-items: start;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.assignForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 0.75rem;
+}
+
+.quarterMilestoneForm {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(11rem, 0.55fr) auto;
+  align-items: end;
+  gap: 0.7rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.field label {
+  color: var(--color-text);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 2.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid #d9cfc5;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: var(--color-paper);
+  font-size: 0.82rem;
+}
+
+.field textarea {
+  min-height: 5.2rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field select:focus-visible,
+.field textarea:focus-visible {
+  border-color: var(--color-burgundy-soft);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(122 28 44 / 14%);
+}
+
+.field input[aria-invalid="true"],
+.field select[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.fieldError,
+.error,
+.success {
+  margin: 0;
+  font-size: 0.74rem;
+  line-height: 1.45;
+}
+
+.fieldError,
+.error {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 2.6rem;
+  justify-self: start;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.primaryButton {
+  color: var(--color-ivory);
+  background: var(--color-burgundy);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background: var(--color-ink);
+}
+
+.secondaryButton {
+  color: var(--color-burgundy);
+  background: var(--color-paper);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: var(--color-ivory);
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+@media (max-width: 640px) {
+  .assignForm,
+  .quarterMilestoneForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

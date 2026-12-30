@@ -96,7 +96,6 @@ export default function ProfileForm({ profile }) {
           name="yearTheme"
           type="text"
           maxLength={80}
-          required
           defaultValue={profile.year_theme}
           aria-invalid={Boolean(errors.yearTheme)}
           aria-describedby={errors.yearTheme ? "yearTheme-error" : undefined}
@@ -115,7 +114,6 @@ export default function ProfileForm({ profile }) {
           name="wordForYear"
           type="text"
           maxLength={40}
-          required
           defaultValue={profile.word_for_year}
           aria-invalid={Boolean(errors.wordForYear)}
           aria-describedby={errors.wordForYear ? "wordForYear-error" : undefined}
@@ -155,12 +153,13 @@ export default function ProfileForm({ profile }) {
           autoCapitalize="characters"
           pattern="[A-Za-z]{3}"
           maxLength={3}
-          required
           defaultValue={profile.currency_code}
           aria-invalid={Boolean(errors.currencyCode)}
           aria-describedby={errors.currencyCode ? "currencyCode-error" : undefined}
         />
-        <p className={styles.hint}>Use a three-letter code, such as NGN.</p>
+        <p className={styles.hint}>
+          Optional. Enter a three-letter code if you want to set one.
+        </p>
         {errors.currencyCode ? (
           <p className={styles.fieldError} id="currencyCode-error">
             {errors.currencyCode[0]}
