@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   deleteLifeArea,
   saveLifeAreaRating,
@@ -37,15 +38,6 @@ function DeleteButton() {
       className={styles.deleteButton}
       type="submit"
       disabled={pending}
-      onClick={(event) => {
-        if (
-          !window.confirm(
-            "Delete this area and all of its saved rating history?",
-          )
-        ) {
-          event.preventDefault();
-        }
-      }}
     >
       {pending ? "Deleting…" : "Delete area"}
     </button>
@@ -106,7 +98,13 @@ export default function LifeAreaCard({ area, rating, assessmentDate }) {
                 ) : null}
                 <RenameButton />
               </form>
-              <form action={deleteAction} className={styles.deleteForm}>
+              <ConfirmActionForm
+                action={deleteAction}
+                className={styles.deleteForm}
+                title="Delete this life area?"
+                message={`“${area.title}” and all its saved rating history will be permanently deleted.`}
+                confirmLabel="Delete area"
+              >
                 <input type="hidden" name="areaId" value={area.id} />
                 {deleteState?.message ? (
                   <p className={styles.error} role="alert">
@@ -114,7 +112,7 @@ export default function LifeAreaCard({ area, rating, assessmentDate }) {
                   </p>
                 ) : null}
                 <DeleteButton />
-              </form>
+              </ConfirmActionForm>
             </div>
           </details>
         </header>

@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import { deleteTimeBlock, editTimeBlock } from "@/app/actions/daily";
 import styles from "./time-block.module.css";
 
@@ -21,12 +22,6 @@ export default function TimeBlock({ date, block }) {
   const fieldErrors = editState?.fieldErrors ?? {};
   const startTime = block.start_time.slice(0, 5);
   const endTime = block.end_time.slice(0, 5);
-
-  function confirmRemoval(event) {
-    if (!window.confirm(`Remove “${block.title}” from this day?`)) {
-      event.preventDefault();
-    }
-  }
 
   return (
     <li className={styles.item}>
@@ -125,7 +120,13 @@ export default function TimeBlock({ date, block }) {
           </details>
         </div>
         {block.details ? <p className={styles.details}>{block.details}</p> : null}
-        <form className={styles.removeForm} action={deleteAction} onSubmit={confirmRemoval}>
+        <ConfirmActionForm
+          className={styles.removeForm}
+          action={deleteAction}
+          title="Remove this time block?"
+          message={`“${block.title}” will be removed from this day.`}
+          confirmLabel="Remove block"
+        >
           <input type="hidden" name="blockId" value={block.id} />
           <input
             type="hidden"
@@ -133,7 +134,7 @@ export default function TimeBlock({ date, block }) {
             value={block.updated_at}
           />
           <SubmitButton className={styles.removeButton}>Remove block</SubmitButton>
-        </form>
+        </ConfirmActionForm>
         {deleteState?.message ? (
           <p className={styles.message} role="alert">
             {deleteState.message}

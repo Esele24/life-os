@@ -52,8 +52,9 @@ export default async function WheelPage({ searchParams }) {
 
   const areasResult = await supabase
     .from("life_areas")
-    .select("id, title, created_at, updated_at")
+    .select("id, title, sort_order, created_at, updated_at")
     .eq("user_id", userData.user.id)
+    .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
 
   if (areasResult.error) {

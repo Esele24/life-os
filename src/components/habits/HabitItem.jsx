@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   deleteHabit,
   setHabitActive,
@@ -29,16 +30,6 @@ export default function HabitItem({ habit, date, completed }) {
   const [activeState, activeAction] = useActionState(setHabitActive, {});
   const [deleteState, deleteAction] = useActionState(deleteHabit, {});
   const isActive = habit.is_active;
-
-  function confirmDelete(event) {
-    if (
-      !window.confirm(
-        `Delete "${habit.title}" and all of its check-in history permanently?`,
-      )
-    ) {
-      event.preventDefault();
-    }
-  }
 
   return (
     <li className={`${styles.item} ${!isActive ? styles.archived : ""}`}>
@@ -80,7 +71,12 @@ export default function HabitItem({ habit, date, completed }) {
           </ActionButton>
         </form>
 
-        <form action={deleteAction} onSubmit={confirmDelete}>
+        <ConfirmActionForm
+          action={deleteAction}
+          title="Delete this habit?"
+          message={`“${habit.title}” and its past check-ins will be permanently deleted.`}
+          confirmLabel="Delete habit"
+        >
           <input type="hidden" name="habitId" value={habit.id} />
           <ActionButton
             className={styles.deleteButton}
@@ -88,7 +84,7 @@ export default function HabitItem({ habit, date, completed }) {
           >
             Delete
           </ActionButton>
-        </form>
+        </ConfirmActionForm>
       </div>
 
       {checkState?.message ? (

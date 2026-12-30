@@ -1,0 +1,136 @@
+.item {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.complete h3 {
+  color: var(--color-muted);
+  text-decoration: line-through;
+  text-decoration-color: #b7aaa0;
+}
+
+.content {
+  min-width: 0;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.type {
+  margin: 0 0 0.2rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.heading h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.priority {
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  color: var(--color-muted);
+  background: var(--color-ivory);
+  font-size: 0.67rem;
+  font-weight: 650;
+  text-transform: capitalize;
+}
+
+.priority.high {
+  color: #842334;
+  background: #f7e5e4;
+}
+
+.priority.low {
+  color: #526250;
+  background: #edf2e8;
+}
+
+.notes {
+  margin: 0.55rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.81rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0.6rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.74rem;
+}
+
+.lastDone {
+  margin: 0.5rem 0 0;
+  color: var(--color-success);
+  font-size: 0.72rem;
+}
+
+.actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.completeButton,
+.deleteButton {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.7rem;
+  border: 1px solid #d7c9b9;
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  background: var(--color-paper);
+  cursor: pointer;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.deleteButton {
+  color: var(--color-danger);
+}
+
+.completeButton:hover,
+.deleteButton:hover {
+  background: var(--color-ivory);
+}
+
+.error,
+.success {
+  margin: 0.5rem 0 0;
+  font-size: 0.76rem;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+@media (max-width: 560px) {
+  .item {
+    flex-direction: column;
+  }
+
+  .actions {
+    width: 100%;
+  }
+}

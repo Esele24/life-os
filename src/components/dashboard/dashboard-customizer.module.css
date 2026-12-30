@@ -40,6 +40,38 @@
   box-shadow: 0 16px 40px rgb(30 3 8 / 16%);
 }
 
+.panelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.closeButton {
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  color: var(--color-burgundy);
+  background: var(--color-paper);
+  cursor: pointer;
+}
+
+.closeButton:hover {
+  background: var(--color-ivory);
+}
+
 .instructions {
   margin: 0;
   color: var(--color-muted);
@@ -170,6 +202,34 @@
 
 @media (max-width: 520px) {
   .customizer {
-    justify-self: start;
+    width: 100%;
+    justify-self: stretch;
+  }
+
+  .customizer > summary {
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  .customizer[open] .panel {
+    position: fixed;
+    z-index: 10;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    left: max(0.75rem, env(safe-area-inset-left));
+    width: auto;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .panelHeader {
+    position: sticky;
+    top: -1rem;
+    margin: -1rem -1rem 0;
+    padding: 0.7rem 1rem;
+    border-bottom: 1px solid var(--color-line);
+    background: var(--color-paper);
   }
 }

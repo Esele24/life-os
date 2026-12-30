@@ -1,0 +1,269 @@
+.page {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1.5rem, 3vw, 2.4rem);
+}
+
+.header {
+  padding: 0.25rem 0 1.5rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.header > div {
+  max-width: 47rem;
+}
+
+.sectionLabel {
+  margin: 0 0 0.45rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.header h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.header > div > p:last-child {
+  max-width: 43rem;
+  margin: 0.7rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.snapshot {
+  display: grid;
+  grid-template-columns: minmax(12rem, 0.7fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 0.8rem 2rem;
+  padding: 1.2rem clamp(1.2rem, 3vw, 1.8rem);
+  border-left: 3px solid var(--color-burgundy);
+  background: rgb(255 253 248 / 74%);
+}
+
+.snapshotLead {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.snapshotNumber {
+  color: var(--color-burgundy);
+  font-family: var(--font-serif);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  letter-spacing: -0.04em;
+}
+
+.snapshotLabel {
+  max-width: 10rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.snapshotDetail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.2rem;
+  color: var(--color-text);
+  font-size: 0.78rem;
+}
+
+.snapshotNote {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.73rem;
+  line-height: 1.5;
+}
+
+.createPanel,
+.ledger {
+  min-width: 0;
+  padding: clamp(1.2rem, 2.6vw, 1.8rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+  box-shadow: var(--shadow-panel);
+}
+
+.createPanel {
+  border-top: 3px solid var(--color-burgundy);
+}
+
+.panelHeading,
+.ledgerHeading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.panelHeading h2,
+.ledgerHeading h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.45rem, 2.8vw, 1.9rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.panelHeading > p {
+  max-width: 17rem;
+  margin: 0 0 0.15rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.count {
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.list {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  padding: 1.2rem 0;
+  border-top: 1px solid var(--color-line);
+}
+
+.entry:last-child {
+  padding-bottom: 0;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.entryTitleBlock {
+  display: grid;
+  justify-items: start;
+  gap: 0.42rem;
+  min-width: 0;
+}
+
+.entryTitleBlock h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  min-height: 1.5rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.inProgress {
+  color: #67511d;
+  background: #f7f0dd;
+}
+
+.kept {
+  color: #286344;
+  background: #eaf3ed;
+}
+
+.broken {
+  color: #87404a;
+  background: #f6e9e9;
+}
+
+.cancelled {
+  color: #5f5b5a;
+  background: #efeeeb;
+}
+
+.dates {
+  display: grid;
+  justify-items: end;
+  gap: 0.3rem;
+  flex: 0 0 auto;
+  color: var(--color-muted);
+  font-size: 0.74rem;
+  text-align: right;
+}
+
+.reason,
+.reflection {
+  max-width: 56rem;
+  margin: 0.75rem 0 0;
+  color: var(--color-text);
+  font-size: 0.83rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.reflection {
+  color: var(--color-muted);
+}
+
+.reflection span {
+  display: block;
+  margin-bottom: 0.12rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.created {
+  margin: 0.7rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.69rem;
+}
+
+.emptyState {
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 680px) {
+  .snapshot {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .snapshotNote {
+    grid-column: auto;
+  }
+
+  .panelHeading,
+  .entryHeader {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .dates {
+    justify-items: start;
+    text-align: left;
+  }
+}

@@ -1,0 +1,147 @@
+.createForm,
+.updateForm {
+  display: grid;
+  align-items: end;
+  gap: 0.8rem;
+}
+
+.createForm {
+  grid-template-columns: minmax(0, 1.15fr) minmax(9rem, 0.55fr) minmax(0, 0.9fr) auto;
+  margin-top: 1.15rem;
+}
+
+.updateForm {
+  grid-template-columns: minmax(8rem, 0.35fr) minmax(0, 1fr) auto;
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-line);
+}
+
+.field,
+.statusField,
+.reflectionField {
+  display: grid;
+  gap: 0.38rem;
+  min-width: 0;
+}
+
+.field label,
+.statusField label,
+.reflectionField label {
+  color: var(--color-text);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.statusField select,
+.reflectionField textarea {
+  width: 100%;
+  min-height: 2.65rem;
+  padding: 0.58rem 0.68rem;
+  border: 1px solid #d9cfc5;
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  background: #fff;
+  font-size: 0.8rem;
+}
+
+.field textarea,
+.reflectionField textarea {
+  min-height: 2.65rem;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.statusField select:focus-visible,
+.reflectionField textarea:focus-visible {
+  border-color: var(--color-burgundy-soft);
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(122 28 44 / 14%);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"],
+.reflectionField textarea[aria-invalid="true"] {
+  border-color: var(--color-danger);
+}
+
+.button {
+  min-height: 2.65rem;
+  justify-self: start;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--color-burgundy);
+  border-radius: var(--radius-sm);
+  color: var(--color-ivory);
+  background: var(--color-burgundy);
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.button:hover:not(:disabled) {
+  background: var(--color-ink);
+}
+
+.button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.fieldError,
+.error,
+.success {
+  margin: 0;
+  font-size: 0.73rem;
+  line-height: 1.45;
+}
+
+.fieldError,
+.error {
+  color: var(--color-danger);
+}
+
+.success {
+  color: var(--color-success);
+}
+
+@media (max-width: 900px) {
+  .createForm {
+    grid-template-columns: minmax(0, 1fr) minmax(9rem, 0.55fr);
+  }
+
+  .createForm > .button,
+  .createForm > .success,
+  .createForm > .error {
+    grid-column: 1 / -1;
+  }
+
+  .updateForm {
+    grid-template-columns: minmax(8rem, 0.4fr) minmax(0, 1fr);
+  }
+
+  .updateForm > .button,
+  .updateForm > .success,
+  .updateForm > .error {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .createForm,
+  .updateForm {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .createForm > .button,
+  .createForm > .success,
+  .createForm > .error,
+  .updateForm > .button,
+  .updateForm > .success,
+  .updateForm > .error {
+    grid-column: auto;
+  }
+}

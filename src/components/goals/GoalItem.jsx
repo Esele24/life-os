@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   addGoalMilestone,
   deleteGoal,
@@ -62,16 +63,6 @@ export default function GoalItem({ goal, milestones }) {
   const isActive = goal.status === "active";
   const isCompleted = goal.status === "completed";
   const id = goal.id;
-
-  function confirmDelete(event) {
-    if (
-      !window.confirm(
-        `Delete "${goal.title}" and all its milestones permanently?`,
-      )
-    ) {
-      event.preventDefault();
-    }
-  }
 
   return (
     <article
@@ -160,7 +151,12 @@ export default function GoalItem({ goal, milestones }) {
               </GoalButton>
             </form>
           )}
-          <form action={deleteAction} onSubmit={confirmDelete}>
+          <ConfirmActionForm
+            action={deleteAction}
+            title="Delete this goal?"
+            message={`“${goal.title}” and all its milestones will be permanently deleted.`}
+            confirmLabel="Delete goal"
+          >
             <input type="hidden" name="goalId" value={id} />
             <GoalButton
               className={styles.deleteButton}
@@ -168,7 +164,7 @@ export default function GoalItem({ goal, milestones }) {
             >
               Delete
             </GoalButton>
-          </form>
+          </ConfirmActionForm>
         </div>
       </header>
 

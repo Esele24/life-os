@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import { deleteRoutine, setRoutineActive } from "@/app/actions/routines";
 import RoutineStep from "./RoutineStep";
 import AddRoutineStepForm from "./AddRoutineStepForm";
@@ -27,16 +28,6 @@ export default function RoutineItem({
   const [deleteState, deleteAction] = useActionState(deleteRoutine, {});
   const isActive = routine.is_active;
 
-  function confirmDelete(event) {
-    if (
-      !window.confirm(
-        `Delete "${routine.title}" and all of its steps and check-in history permanently?`,
-      )
-    ) {
-      event.preventDefault();
-    }
-  }
-
   return (
     <li className={`${styles.item} ${!isActive ? styles.archived : ""}`}>
       <div className={styles.header}>
@@ -60,7 +51,12 @@ export default function RoutineItem({
               {isActive ? "Archive routine" : "Restore routine"}
             </RoutineButton>
           </form>
-          <form action={deleteAction} onSubmit={confirmDelete}>
+          <ConfirmActionForm
+            action={deleteAction}
+            title="Delete this routine?"
+            message={`“${routine.title}”, its steps, and its check-in history will be permanently deleted.`}
+            confirmLabel="Delete routine"
+          >
             <input type="hidden" name="routineId" value={routine.id} />
             <RoutineButton
               className={styles.deleteButton}
@@ -68,7 +64,7 @@ export default function RoutineItem({
             >
               Delete routine
             </RoutineButton>
-          </form>
+          </ConfirmActionForm>
         </div>
       </div>
 

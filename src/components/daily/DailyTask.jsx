@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import { Check, RotateCcw, Trash2 } from "lucide-react";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   deleteDailyTask,
   editDailyTask,
@@ -174,13 +175,11 @@ export default function DailyTask({ date, task, activeGoals, linkedGoal }) {
           </form>
         </details>
 
-        <form
+        <ConfirmActionForm
           action={deleteAction}
-          onSubmit={(event) => {
-            if (!window.confirm(`Remove “${task.title}” from this day?`)) {
-              event.preventDefault();
-            }
-          }}
+          title="Remove this task?"
+          message={`“${task.title}” will be removed from this day’s plan.`}
+          confirmLabel="Remove task"
         >
           <input type="hidden" name="taskId" value={task.id} />
           <input
@@ -195,7 +194,7 @@ export default function DailyTask({ date, task, activeGoals, linkedGoal }) {
             <Trash2 size={15} aria-hidden="true" />
             <span>Remove</span>
           </ActionButton>
-        </form>
+        </ConfirmActionForm>
       </div>
 
       {deleteState?.message ? (

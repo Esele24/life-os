@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   deleteChallenge,
   setChallengeStatus,
@@ -82,16 +83,6 @@ export default function ChallengeItem({
   );
   const errors = editState?.fieldErrors ?? {};
   const id = challenge.id;
-
-  function confirmDelete(event) {
-    if (
-      !window.confirm(
-        `Delete "${challenge.title}", its check-in history, and its goal link permanently?`,
-      )
-    ) {
-      event.preventDefault();
-    }
-  }
 
   return (
     <li
@@ -178,7 +169,12 @@ export default function ChallengeItem({
                 </ActionButton>
               </form>
             )}
-            <form action={deleteAction} onSubmit={confirmDelete}>
+            <ConfirmActionForm
+              action={deleteAction}
+              title="Delete this challenge?"
+              message={`“${challenge.title}” and its check-in history will be permanently deleted. Its linked goal will be unlinked.`}
+              confirmLabel="Delete challenge"
+            >
               <input type="hidden" name="challengeId" value={id} />
               <ActionButton
                 className={styles.deleteButton}
@@ -186,7 +182,7 @@ export default function ChallengeItem({
               >
                 Delete
               </ActionButton>
-            </form>
+            </ConfirmActionForm>
           </div>
         </header>
 

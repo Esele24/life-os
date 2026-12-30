@@ -9,6 +9,8 @@ const dashboardGreetings = {
   ],
   day: [
     (name) => `How's the day going${name}?`,
+    (name) => `What are you working on today${name}?`,
+    (name) => `Welcome${name}!`,
     (name) => `What's taking up your thoughts today${name}?`,
     (name) => `Anything you'd like to make progress on today${name}?`,
   ],
@@ -16,6 +18,7 @@ const dashboardGreetings = {
     (name) => `How's your evening going${name}?`,
     (name) => `Wrapping things up or starting fresh${name}?`,
     (name) => `What would make tonight feel well spent${name}?`,
+    (name) => `Evening thoughts${name}?`,
   ],
   late: [
     (name) => `Still up${name}? Anything on your mind?`,

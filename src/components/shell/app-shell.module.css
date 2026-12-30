@@ -44,6 +44,12 @@
   gap: 0.35rem;
   overflow-y: auto;
   overscroll-behavior-y: contain;
+  scrollbar-width: none;
+}
+
+.navigation::-webkit-scrollbar,
+.drawerPanel::-webkit-scrollbar {
+  display: none;
 }
 
 .navLink {
@@ -227,6 +233,7 @@
     overflow-y: auto;
     overscroll-behavior-y: contain;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
     padding: max(1.1rem, env(safe-area-inset-top))
       max(1rem, env(safe-area-inset-right))
       max(1.1rem, env(safe-area-inset-bottom))

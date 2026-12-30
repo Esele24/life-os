@@ -19,7 +19,11 @@ test("falls back for paths with backslashes", () => {
   assert.equal(getSafeRedirectPath("/\\example.com"), "/dashboard");
 });
 
-test("recognizes an absent session without classifying other errors as absent", () => {
+test("recognizes absent or expired sessions without hiding other auth errors", () => {
   assert.equal(isMissingAuthSession({ name: "AuthSessionMissingError" }), true);
+  assert.equal(isMissingAuthSession({ code: "refresh_token_already_used" }), true);
+  assert.equal(isMissingAuthSession({ code: "refresh_token_not_found" }), true);
+  assert.equal(isMissingAuthSession({ code: "session_expired" }), true);
   assert.equal(isMissingAuthSession(new Error("network unavailable")), false);
+  assert.equal(isMissingAuthSession({ code: "unexpected_failure" }), false);
 });

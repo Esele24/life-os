@@ -4,8 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
+  BookHeart,
+  BookOpenCheck,
   CalendarDays,
   CalendarRange,
+  ChartNoAxesCombined,
+  ClipboardList,
   CircleDot,
   Flag,
   House,
@@ -27,6 +31,10 @@ const navigation = [
   { href: "/wheel", label: "Wheel of Life", Icon: CircleDot },
   { href: "/goals", label: "Goals", Icon: Target },
   { href: "/quarters", label: "Quarter plan", Icon: CalendarRange },
+  { href: "/life-admin", label: "Life admin", Icon: ClipboardList },
+  { href: "/reviews", label: "Reset room", Icon: BookOpenCheck },
+  { href: "/promises", label: "Promise ledger", Icon: BookHeart },
+  { href: "/analytics", label: "Analytics", Icon: ChartNoAxesCombined },
   { href: "/challenges", label: "Challenges", Icon: Flag },
   { href: "/profile", label: "My profile", Icon: UserRound },
 ];

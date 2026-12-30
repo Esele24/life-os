@@ -1,0 +1,349 @@
+.page {
+  display: grid;
+  min-width: 0;
+  gap: clamp(1.25rem, 2.4vw, 2rem);
+}
+
+.header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header h1,
+.invalidDate h1 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.header > div > p:last-child {
+  max-width: 38rem;
+  margin: 0.6rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.eyebrow,
+.sectionLabel {
+  margin: 0 0 0.4rem;
+  color: var(--color-burgundy-soft);
+  font-size: 0.77rem;
+  font-weight: 600;
+}
+
+.dateForm {
+  display: grid;
+  flex: 0 0 auto;
+  gap: 0.35rem;
+}
+
+.dateForm label,
+.filterForm label {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+}
+
+.dateInputGroup {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.dateInputGroup input,
+.dateInputGroup button,
+.filterForm select,
+.filterForm button {
+  min-height: 2.45rem;
+  padding: 0.45rem 0.65rem;
+  border: 1px solid #d8cbbd;
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+  font-size: 0.78rem;
+}
+
+.dateInputGroup input,
+.filterForm select {
+  min-width: 0;
+  color: var(--color-text);
+}
+
+.dateInputGroup button,
+.filterForm button {
+  color: var(--color-burgundy);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.overview > div {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-sm);
+  background: var(--color-paper);
+}
+
+.overview strong {
+  color: var(--color-burgundy);
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+
+.overview span {
+  color: var(--color-muted);
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.toolbar,
+.viewTabs,
+.filterForm {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.viewTabs {
+  gap: 0.25rem;
+}
+
+.viewTabs a {
+  min-height: 2.4rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--radius-sm);
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.viewTabs a:hover,
+.viewTabs .selectedTab {
+  color: var(--color-burgundy);
+  background: rgb(74 12 23 / 7%);
+}
+
+.filterForm {
+  flex-wrap: wrap;
+}
+
+.calendarPanel,
+.listPanel {
+  min-width: 0;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-paper);
+}
+
+.calendarHeading,
+.panelHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.calendarHeading {
+  margin-bottom: 1rem;
+}
+
+.calendarHeading h2,
+.panelHeading h2,
+.selectedDayItems h3 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif);
+  font-size: clamp(1.35rem, 3vw, 1.7rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+}
+
+.calendarHeading a {
+  color: var(--color-burgundy);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--color-line);
+  border-left: 1px solid var(--color-line);
+}
+
+.weekday {
+  padding: 0.55rem 0.3rem;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.calendarDay {
+  display: grid;
+  min-width: 0;
+  min-height: 6rem;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.45rem;
+  border-right: 1px solid var(--color-line);
+  border-bottom: 1px solid var(--color-line);
+  color: var(--color-text);
+  background: var(--color-paper);
+}
+
+.calendarDay:hover {
+  background: var(--color-ivory);
+}
+
+.outsideMonth {
+  color: #a59a95;
+  background: #fcfaf5;
+}
+
+.selectedDay {
+  box-shadow: inset 0 0 0 2px var(--color-burgundy-soft);
+}
+
+.dayNumber {
+  color: var(--color-burgundy);
+  font-size: 0.75rem;
+  font-weight: 650;
+}
+
+.calendarItem,
+.moreItems {
+  overflow: hidden;
+  color: var(--color-muted);
+  font-size: 0.64rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.moreItems {
+  color: var(--color-burgundy);
+  font-weight: 600;
+}
+
+.selectedDayItems {
+  margin-top: 1.25rem;
+}
+
+.selectedDayItems h3 {
+  margin-bottom: 0.3rem;
+  font-size: 1.25rem;
+}
+
+.listGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
+.panelHeading {
+  align-items: end;
+}
+
+.panelHeading .sectionLabel {
+  margin-bottom: 0.25rem;
+}
+
+.panelHeading > span {
+  color: var(--color-muted);
+  font-size: 0.75rem;
+}
+
+.itemList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyState {
+  margin: 0;
+  padding: 1rem 0;
+  color: var(--color-muted);
+  font-size: 0.84rem;
+  line-height: 1.6;
+}
+
+.invalidDate {
+  max-width: 34rem;
+  padding: 1rem 0;
+}
+
+.invalidDate > p:not(.eyebrow) {
+  color: var(--color-muted);
+  line-height: 1.6;
+}
+
+.invalidDate a {
+  color: var(--color-burgundy);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+@media (max-width: 760px) {
+  .header {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .dateForm {
+    width: 100%;
+  }
+
+  .dateInputGroup input {
+    flex: 1;
+  }
+
+  .overview {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .listGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .calendarDay {
+    min-height: 4.5rem;
+    padding: 0.25rem;
+  }
+
+  .calendarItem,
+  .moreItems {
+    font-size: 0.58rem;
+  }
+
+  .weekday {
+    font-size: 0.59rem;
+  }
+}

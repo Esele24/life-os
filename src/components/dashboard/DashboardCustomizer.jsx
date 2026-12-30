@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
-import { ArrowDown, ArrowUp } from "lucide-react";
+import { ArrowDown, ArrowUp, X } from "lucide-react";
 import { saveDashboardLayout } from "@/app/actions/dashboard";
 import {
   dashboardWidgetDefinitions,
@@ -22,6 +22,7 @@ function SaveButton() {
 }
 
 export default function DashboardCustomizer({ initialLayout }) {
+  const customizerRef = useRef(null);
   const [layout, setLayout] = useState(initialLayout);
   const [state, formAction] = useActionState(saveDashboardLayout, {});
 
@@ -56,7 +57,7 @@ export default function DashboardCustomizer({ initialLayout }) {
   }
 
   return (
-    <details className={styles.customizer}>
+    <details className={styles.customizer} ref={customizerRef}>
       <summary>Customize overview</summary>
       <form action={formAction} className={styles.panel}>
         <input
@@ -64,6 +65,19 @@ export default function DashboardCustomizer({ initialLayout }) {
           name="layout"
           value={JSON.stringify(layout)}
         />
+        <div className={styles.panelHeader}>
+          <h2>Customize overview</h2>
+          <button
+            className={styles.closeButton}
+            type="button"
+            aria-label="Close dashboard customizer"
+            onClick={() => {
+              if (customizerRef.current) customizerRef.current.open = false;
+            }}
+          >
+            <X size={18} aria-hidden="true" />
+          </button>
+        </div>
         <p className={styles.instructions}>
           Choose which sections appear and change their order. Restore the
           original layout, then save to apply it.

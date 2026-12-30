@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
+import ConfirmActionForm from "@/components/ConfirmActionForm";
 import {
   deleteGoalMilestone,
   setGoalMilestoneCompleted,
@@ -37,12 +38,6 @@ export default function GoalMilestone({
   const [deleteState, deleteAction] = useActionState(deleteGoalMilestone, {});
   const isComplete = Boolean(milestone.completed_at);
 
-  function confirmDelete(event) {
-    if (!window.confirm(`Delete milestone "${milestone.title}"?`)) {
-      event.preventDefault();
-    }
-  }
-
   return (
     <li className={`${styles.milestone} ${isComplete ? styles.complete : ""}`}>
       <div className={styles.milestoneCopy}>
@@ -76,7 +71,12 @@ export default function GoalMilestone({
             </MilestoneButton>
           </form>
           {allowDelete ? (
-            <form action={deleteAction} onSubmit={confirmDelete}>
+            <ConfirmActionForm
+              action={deleteAction}
+              title="Delete this milestone?"
+              message={`“${milestone.title}” will be removed from this goal.`}
+              confirmLabel="Delete milestone"
+            >
               <input type="hidden" name="goalId" value={goalId} />
               <input type="hidden" name="milestoneId" value={milestone.id} />
               <input
@@ -90,7 +90,7 @@ export default function GoalMilestone({
               >
                 Delete
               </MilestoneButton>
-            </form>
+            </ConfirmActionForm>
           ) : null}
         </div>
       ) : (
